@@ -91,8 +91,8 @@ button:hover, .button:hover { border-color: var(--accent); }
   --accent-text: #092b28;
   color: var(--ink);
   background:
-    radial-gradient(ellipse at 90% 0%, #183f55 0%, transparent 63%),
-    #0b192b;
+    linear-gradient(90deg, #0b192bf2 0%, #0b192bc7 43%, #0b192b29 100%),
+    #0b192b url("../images/ai-hero.webp") center right / cover no-repeat;
 }
 .hero-grid { display: grid; align-items: center; gap: 2.5rem; padding-block: clamp(3.4rem, 9vw, 7rem); }
 .eyebrow, .meta { color: var(--accent); font: 700 .78rem/1.5 ui-monospace, monospace; letter-spacing: .045em; }
@@ -113,38 +113,6 @@ h1 { font-size: clamp(3.65rem, 11vw, 8.5rem); letter-spacing: -.085em; margin: .
 .socials a { font-size: .95rem; font-weight: 600; }
 .primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 .primary:hover { text-decoration: underline; }
-.monogram {
-  position: relative;
-  isolation: isolate;
-  display: none;
-  place-items: center;
-  aspect-ratio: 1.35;
-  overflow: hidden;
-  border: 1px solid #496d82;
-  border-radius: 1.4rem;
-  color: #b6f7e8;
-  background:
-    radial-gradient(ellipse at 50% 65%, #216159 0%, transparent 70%),
-    linear-gradient(#50728c36 1px, transparent 1px),
-    linear-gradient(90deg, #50728c36 1px, transparent 1px),
-    #112639;
-  background-size: auto, 1.5rem 1.5rem, 1.5rem 1.5rem, auto;
-  background-position: center;
-  box-shadow: 0 22px 50px -20px #020812;
-  font-size: clamp(2.5rem, 8vw, 7rem);
-  font-weight: 800;
-  letter-spacing: -.085em;
-}
-.monogram::before, .monogram::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 10%;
-  border: 1px solid #a4e7ef42;
-  border-radius: 50%;
-}
-.monogram::after { transform: rotate(-33deg) scaleY(.56); border-color: #9af5d485; }
-.monogram span { padding-right: .08em; text-shadow: 0 5px 25px #061c2c; }
 .section { padding-block: clamp(3rem, 6.5vw, 5.5rem); }
 .section + .section { border-top: 1px solid var(--line); }
 .intro { max-width: 48rem; font-size: clamp(1.1rem, 2vw, 1.28rem); }
@@ -216,8 +184,11 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; }
 
 @media (min-width: 42rem) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero-grid { grid-template-columns: minmax(0, 1fr) auto; }
-  .monogram { display: grid; justify-self: end; width: clamp(13rem, 26vw, 20rem); }
+}
+@media (max-width: 41.999rem) {
+  .hero {
+    background-image: linear-gradient(#0b192bc7, #0b192bc7), url("../images/ai-hero.webp");
+  }
 }
 @media (min-width: 58rem) {
   .site-header {
