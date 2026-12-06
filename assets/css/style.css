@@ -160,8 +160,6 @@ article h3 + p { margin-top: .65rem; }
   background: #9af1d5;
   box-shadow: 0 0 18px #87ebce70;
 }
-.retrieval-visual i { width: 1.3rem; aspect-ratio: 1; border-radius: .28rem; }
-.retrieval-visual i:nth-child(2) { transform: rotate(45deg); }
 .voice-visual { gap: .4rem; background: radial-gradient(ellipse at 50% 25%, #3b4070, #151f39 72%); }
 .voice-visual i { width: .22rem; height: 1rem; border-radius: 1rem; background: #c0c5ff; }
 .voice-visual i:nth-child(even) { height: 1.85rem; }
