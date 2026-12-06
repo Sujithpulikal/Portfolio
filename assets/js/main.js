@@ -1,0 +1,58 @@
+const theme = document.querySelector('#theme');
+const menu = document.querySelector('#menu');
+const navigation = document.querySelector('#site-nav');
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+const compactLayout = matchMedia('(max-width: 57.999rem)');
+const root = document.documentElement;
+
+try {
+  const preference = localStorage.getItem('portfolio-theme');
+  if (preference === 'light' || preference === 'dark') {
+    root.dataset.theme = preference;
+  }
+} catch {
+  // Theme selection still works when storage is unavailable.
+}
+
+function syncTheme() {
+  const activeTheme = root.dataset.theme ?? (systemTheme.matches ? 'dark' : 'light');
+  theme.setAttribute('aria-pressed', String(activeTheme === 'dark'));
+}
+
+theme.addEventListener('click', () => {
+  root.dataset.theme = theme.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+  syncTheme();
+  try {
+    localStorage.setItem('portfolio-theme', root.dataset.theme);
+  } catch {
+    // Keep the selection for the current page.
+  }
+});
+
+function syncMenu(open = false) {
+  menu.hidden = !compactLayout.matches;
+  menu.setAttribute('aria-expanded', String(open));
+  navigation.hidden = compactLayout.matches && !open;
+}
+
+menu.addEventListener('click', () => syncMenu(navigation.hidden));
+compactLayout.addEventListener('change', () => syncMenu());
+navigation.addEventListener('click', (event) => {
+  if (compactLayout.matches && event.target.closest('a')) {
+    syncMenu();
+    const destination = document.querySelector(event.target.hash);
+    destination.setAttribute('tabindex', '-1');
+    destination.focus({ preventScroll: true });
+  }
+});
+document.querySelector('.site-header').addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && compactLayout.matches && !navigation.hidden) {
+    syncMenu();
+    menu.focus();
+  }
+});
+
+systemTheme.addEventListener('change', syncTheme);
+syncTheme();
+syncMenu();
+theme.hidden = false;
