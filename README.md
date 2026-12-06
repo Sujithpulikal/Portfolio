@@ -19,8 +19,9 @@ Open http://127.0.0.1:8000/.
 
 ## GitHub Pages
 
-1. Create a public repository and commit the approved website files to its `main` branch, including `.nojekyll`.
-2. Push the branch to GitHub. Keep the source résumé and workspace configuration out of the repository.
-3. Open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
+1. Open **Settings → Pages**. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+2. Push the website files and `.github/workflows/pages.yml` to `main`.
+3. Open **Actions → Deploy portfolio to GitHub Pages**. If the first run happened before you changed the source, choose **Run workflow** and run it from `main`.
+4. Open the deployment link shown in the successful run.
 
 A repository named `USERNAME.github.io` is served at `https://USERNAME.github.io/`. A project repository is served at `https://USERNAME.github.io/REPOSITORY/`.
