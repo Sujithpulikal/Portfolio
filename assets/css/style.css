@@ -149,6 +149,19 @@ h1 { font-size: clamp(3.65rem, 11vw, 8.5rem); letter-spacing: -.085em; margin: .
 .intro, article p, .timeline ul, .organization, footer { color: var(--muted); }
 .cards { display: grid; gap: 1rem; }
 article, .contact { border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); padding: clamp(1.2rem, 3vw, 1.85rem); box-shadow: var(--card-shadow); }
+.cards > article, .case-study {
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.cards > article:focus-within, .case-study:focus-within {
+  border-color: var(--accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cards > article:hover, .case-study:hover {
+    border-color: var(--accent);
+    box-shadow: 0 14px 32px -22px var(--accent);
+    transform: translateY(-2px);
+  }
+}
 article .meta { color: var(--accent); }
 article h3 + p, article .meta { margin-bottom: .5rem; }
 article h3 + p { margin-top: .65rem; }
@@ -187,6 +200,8 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .cards > article, .case-study { transition: none; }
+  .cards > article:hover, .case-study:hover { transform: none; }
 }
 
 .project-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -204,6 +219,10 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; }
 .case-study:target { border-color: var(--accent); }
 .case-study h4 { margin: 0 0 .65rem; font-size: 1.35rem; }
 .case-study p { max-width: 75ch; }
+.poc-list { display: grid; gap: 1rem; padding-inline-start: 1.5rem; margin: 1rem 0 0; }
+.poc-list li { padding-inline-start: .35rem; }
+.poc-list li::marker { color: var(--accent); font-weight: 700; }
+.poc-list p { margin-top: .15rem; }
 .architecture { margin: 1.35rem 0; }
 .architecture figcaption { margin-bottom: .65rem; font-weight: 700; }
 .architecture-flow {
