@@ -188,3 +188,51 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.project-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.project-filters button { border-radius: 2rem; font-size: .88rem; font-weight: 650; }
+.project-filters button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+.project-count { margin: .7rem 0 1rem; color: var(--muted); font-size: .88rem; }
+.case-link { align-self: flex-start; margin-top: 1rem; font-size: .9rem; font-weight: 650; }
+.case-studies { display: grid; gap: 1rem; margin-top: clamp(2.5rem, 6vw, 4rem); }
+.case-studies > h3 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); }
+.case-study { scroll-margin-top: 1rem; }
+.case-study:target { border-color: var(--accent); }
+.case-study h4 { margin: 0 0 .65rem; font-size: 1.35rem; }
+.case-study p { max-width: 75ch; }
+.architecture { margin: 1.35rem 0; }
+.architecture figcaption { margin-bottom: .65rem; font-weight: 700; }
+.architecture-flow {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.architecture-flow li {
+  position: relative;
+  padding: .85rem;
+  border-radius: .7rem;
+  background: var(--tint);
+}
+.architecture-flow li + li::before {
+  content: "";
+  position: absolute;
+  width: .45rem;
+  height: .45rem;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  top: -.9rem;
+  left: 1rem;
+  transform: rotate(45deg);
+}
+.architecture-flow strong, .architecture-flow span { display: block; }
+.architecture-flow span { margin-top: .25rem; color: var(--muted); font-size: .88rem; }
+@media (min-width: 48rem) {
+  .architecture-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .architecture-flow li + li::before { top: 1.15rem; left: -.95rem; transform: rotate(-45deg); }
+}

@@ -106,42 +106,83 @@
 
     <section class="wrap section" id="projects">
       <h2>Projects</h2>
+      <div class="project-filters" role="group" aria-label="Filter projects" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All projects</button>
+        <button type="button" data-filter="genai" aria-pressed="false">Generative AI</button>
+        <button type="button" data-filter="voice" aria-pressed="false">Voice AI</button>
+        <button type="button" data-filter="ml" aria-pressed="false">Machine learning</button>
+        <button type="button" data-filter="apps" aria-pressed="false">Applications</button>
+      </div>
+      <p class="project-count" role="status" hidden></p>
       <div class="cards projects">
-        <article>
+        <article data-category="genai">
           <p class="meta">Professional project · Jan 2026 – Present</p>
           <h3>Education Platform</h3>
           <p>Built a conversational assistant that answers questions over PDFs and queries structured data across MySQL, SQLite, and DuckDB. Multi-agent orchestration handles task decomposition and tool selection, while a knowledge graph preserves context across turns.</p>
           <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>LangChain</li><li>LangGraph</li><li>DeepAgent</li><li>gRPC</li><li>Neo4j</li><li>Graphiti</li><li>Chroma</li><li>Weaviate</li><li>RAG</li><li>NL2SQL</li><li>MySQL</li><li>SQLite</li><li>DuckDB</li></ul>
+          <a class="case-link" href="#education-case-study">Read the Education Platform case study <span aria-hidden="true">↘</span></a>
         </article>
-        <article>
+        <article data-category="genai voice">
           <p class="meta">Professional project · May 2025 – Dec 2025</p>
           <h3>Voice AI Platform</h3>
           <p>Built a real-time voice pipeline for chatbot-driven call automation. It transcribes live speech, generates context-aware responses, and produces spoken replies. Automated call summaries reduce manual review.</p>
           <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>Whisper</li><li>LiveKit</li><li>ElevenLabs</li><li>Twilio</li><li>Streaming STT</li><li>TTS</li><li>LLMs</li><li>Git</li></ul>
+          <a class="case-link" href="#voice-case-study">Read the Voice AI Platform case study <span aria-hidden="true">↘</span></a>
         </article>
-        <article>
+        <article data-category="ml">
           <p class="meta">Internship project · Dec 2024</p>
           <h3>Intern Predict</h3>
           <p>Built a predictive analytics tool for internship management with three modules covering attrition risk, placement outcomes, and lead conversion. Prepared the data, explored patterns, and engineered features to support candidate assessment and placement planning.</p>
           <ul class="tags" aria-label="Methods"><li>Machine learning</li><li>Predictive analytics</li><li>Data preprocessing</li><li>Exploratory data analysis</li><li>Feature engineering</li></ul>
         </article>
-        <article>
+        <article data-category="ml">
           <p class="meta">Education project · May 2022 – Jun 2023</p>
           <h3>Handwritten Recognition System</h3>
           <p>Built a document digitization workflow that converts handwriting into digital text. Used image preprocessing to improve input quality, then applied pattern recognition and classification to identify handwritten characters.</p>
           <ul class="tags" aria-label="Methods"><li>Machine learning</li><li>Computer vision</li><li>Image preprocessing</li><li>Pattern recognition</li><li>Character classification</li></ul>
         </article>
-        <article>
+        <article data-category="apps">
           <p class="meta">Education project · Dec 2021 – Apr 2022</p>
           <h3>Timetable Management System</h3>
           <p>Built a centralized scheduling application for a college of education. Administrators could create and update academic timetables, while teachers and students could view schedules in one place.</p>
           <ul class="tags" aria-label="Project skills"><li>Application development</li><li>Database management</li><li>User interface design</li></ul>
         </article>
-        <article>
+        <article data-category="apps">
           <p class="meta">Polytechnic college project · Dec 2019 – May 2020</p>
           <h3>Campus Recruitment System</h3>
           <p>Developed a platform connecting students, recruiters, and college administrators. Centralized student records, recruitment opportunities, and placement activities to simplify information sharing and coordination.</p>
           <ul class="tags" aria-label="Project skills"><li>Software development</li><li>Database management</li><li>User interface design</li><li>Application integration</li></ul>
+        </article>
+      </div>
+      <div class="case-studies">
+        <h3>Featured case studies</h3>
+        <article class="case-study" id="education-case-study" tabindex="-1">
+          <h4>Education Platform</h4>
+          <p>Users needed one conversational interface for questions about PDF documents and structured data. I built the chatbot, PDF retrieval pipeline, and natural language to SQL workflow, and integrated knowledge graph memory for multi-turn conversations.</p>
+          <figure class="architecture">
+            <figcaption>How a question is answered</figcaption>
+            <ol class="architecture-flow">
+              <li><strong>User question</strong><span>Conversational input</span></li>
+              <li><strong>Agent routing</strong><span>LangGraph and DeepAgent select a tool</span></li>
+              <li><strong>Retrieve data</strong><span>Search PDFs with Chroma or Weaviate, or query a SQL database</span></li>
+              <li><strong>Generate answer</strong><span>Use retrieved context and graph memory</span></li>
+            </ol>
+          </figure>
+          <p>The PDF pipeline ingests documents, splits them into chunks, and indexes embeddings for semantic retrieval. Tools connect through gRPC, and Neo4j and Graphiti support persistent conversation context.</p>
+        </article>
+        <article class="case-study" id="voice-case-study" tabindex="-1">
+          <h4>Voice AI Platform</h4>
+          <p>I built a live speech-to-speech pipeline for chatbot-driven calls. The system transcribes callers in real time, generates a reply using the conversation context, and turns the reply into audio.</p>
+          <figure class="architecture">
+            <figcaption>How a live voice turn is processed</figcaption>
+            <ol class="architecture-flow">
+              <li><strong>Capture audio</strong><span>LiveKit and Twilio</span></li>
+              <li><strong>Transcribe</strong><span>Whisper-based streaming</span></li>
+              <li><strong>Generate reply</strong><span>Context-aware LLM response</span></li>
+              <li><strong>Speak reply</strong><span>ElevenLabs text-to-speech</span></li>
+            </ol>
+          </figure>
+          <p>I also automated call summaries and descriptions to reduce manual review.</p>
         </article>
       </div>
     </section>
@@ -150,16 +191,30 @@
       <h2>Education</h2>
       <div class="cards">
         <article>
-          <p class="meta">Dec 2020 – Jun 2023</p>
+          <p class="meta">Dec 2020 – Aug 2023</p>
           <h3>B.Tech in Computer Science and Engineering</h3>
+          <p>APJ Abdul Kalam Technological University</p>
           <p>Jyothi Engineering College · Kerala, India</p>
           <p>CGPA 7.52</p>
+          <ul class="tags" aria-label="Skills"><li>Python</li><li>Java</li></ul>
         </article>
         <article>
-          <p class="meta">Jun 2017 – Apr 2020</p>
+          <p class="meta">Jun 2017 – Mar 2020</p>
           <h3>Diploma in Computer Engineering</h3>
           <p>Government Polytechnic College Chelakkara · Kerala, India</p>
           <p>CGPA 7.49</p>
+          <ul class="tags" aria-label="Skills"><li>SQL</li><li>C++</li></ul>
+        </article>
+        <article>
+          <p class="meta">Jul 2015 – Mar 2017</p>
+          <h3>Plus Two in Computer Science</h3>
+          <p>GHSS East Ottapalam</p>
+          <ul class="tags" aria-label="Skills"><li>SQL</li><li>C++</li></ul>
+        </article>
+        <article>
+          <p class="meta">Jun 2014 – Mar 2015</p>
+          <h3>SSLC</h3>
+          <p>T.R.K. HSS Vaniyamkulam</p>
         </article>
       </div>
     </section>

@@ -56,3 +56,31 @@ systemTheme.addEventListener('change', syncTheme);
 syncTheme();
 syncMenu();
 theme.hidden = false;
+
+const projectFilters = document.querySelector('.project-filters');
+const filterButtons = projectFilters.querySelectorAll('button');
+const projectCards = document.querySelectorAll('.projects [data-category]');
+const projectCount = document.querySelector('.project-count');
+
+function filterProjects(category) {
+  let visible = 0;
+  for (const card of projectCards) {
+    card.hidden = category !== 'all' && !card.dataset.category.split(' ').includes(category);
+    visible += Number(!card.hidden);
+  }
+  for (const button of filterButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+  }
+  projectCount.textContent = `Showing ${visible} of ${projectCards.length} projects`;
+}
+
+projectFilters.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-filter]');
+  if (button) {
+    filterProjects(button.dataset.filter);
+  }
+});
+
+filterProjects('all');
+projectFilters.hidden = false;
+projectCount.hidden = false;
