@@ -111,3 +111,33 @@ function openLinkedCaseStudy() {
 
 addEventListener('hashchange', openLinkedCaseStudy);
 openLinkedCaseStudy();
+
+const sectionLinks = [...navigation.querySelectorAll('a')];
+const sections = sectionLinks.map((link) => document.getElementById(link.hash.slice(1)));
+const header = document.querySelector('.site-header');
+
+function updateCurrentSection() {
+  const readingLine = (compactLayout.matches ? 0 : header.offsetHeight) + innerHeight * 0.24;
+  let current = -1;
+  for (const [index, section] of sections.entries()) {
+    if (section.getBoundingClientRect().top > readingLine) {
+      break;
+    }
+    current = index;
+  }
+  const page = document.scrollingElement;
+  if (page.scrollTop > 0 && page.scrollHeight - page.scrollTop <= page.clientHeight + 2) {
+    current = sections.length - 1;
+  }
+  for (const [index, link] of sectionLinks.entries()) {
+    if (index === current) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  }
+}
+
+addEventListener('scroll', updateCurrentSection, { passive: true });
+addEventListener('resize', updateCurrentSection);
+updateCurrentSection();
