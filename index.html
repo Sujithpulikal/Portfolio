@@ -147,48 +147,52 @@
           <p class="meta">Education project · Dec 2021 – Apr 2022</p>
           <h3>Timetable Management System</h3>
           <p>Built a centralized scheduling application for a college of education. Administrators could create and update academic timetables, while teachers and students could view schedules in one place.</p>
-          <ul class="tags" aria-label="Project skills"><li>Application development</li><li>Database management</li><li>User interface design</li></ul>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>HTML</li><li>CSS</li></ul>
         </article>
         <article data-category="apps">
           <p class="meta">Polytechnic college project · Dec 2019 – May 2020</p>
           <h3>Campus Recruitment System</h3>
           <p>Developed a platform connecting students, recruiters, and college administrators. Centralized student records, recruitment opportunities, and placement activities to simplify information sharing and coordination.</p>
-          <ul class="tags" aria-label="Project skills"><li>Software development</li><li>Database management</li><li>User interface design</li><li>Application integration</li></ul>
+          <ul class="tags" aria-label="Technologies"><li>PHP</li><li>MySQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
         </article>
       </div>
       <div class="case-studies">
         <h3>Featured case studies</h3>
-        <article class="case-study" id="education-case-study" tabindex="-1">
-          <h4>Education Platform</h4>
-          <p>Users needed one conversational interface for questions about PDF documents and structured data. I built the chatbot, PDF retrieval pipeline, and natural language to SQL workflow, and integrated knowledge graph memory for multi-turn conversations.</p>
-          <figure class="architecture">
-            <figcaption>How a question is answered</figcaption>
-            <ol class="architecture-flow">
-              <li><strong>User question</strong><span>Conversational input</span></li>
-              <li><strong>Agent routing</strong><span>LangGraph and DeepAgent select a tool</span></li>
-              <li><strong>Retrieve data</strong><span>Search PDFs with Chroma or Weaviate, or query a SQL database</span></li>
-              <li><strong>Generate answer</strong><span>Use retrieved context and graph memory</span></li>
+        <details class="case-study" id="education-case-study">
+          <summary>Education Platform</summary>
+          <div class="case-study-body">
+            <p>Users needed one conversational interface for questions about PDF documents and structured data. I built the chatbot, PDF retrieval pipeline, and natural language to SQL workflow, and integrated knowledge graph memory for multi-turn conversations.</p>
+            <figure class="architecture">
+              <figcaption>How a question is answered</figcaption>
+              <ol class="architecture-flow">
+                <li><strong>User question</strong><span>Conversational input</span></li>
+                <li><strong>Agent routing</strong><span>LangGraph and DeepAgent select a tool</span></li>
+                <li><strong>Retrieve data</strong><span>Search PDFs with Chroma or Weaviate, or query a SQL database</span></li>
+                <li><strong>Generate answer</strong><span>Use retrieved context and graph memory</span></li>
+              </ol>
+            </figure>
+            <p>The PDF pipeline ingests documents, splits them into chunks, and indexes embeddings for semantic retrieval. Tools connect through gRPC, and Neo4j and Graphiti support persistent conversation context.</p>
+          </div>
+        </details>
+        <details class="case-study" id="voice-case-study">
+          <summary>Voice AI Proofs of Concept</summary>
+          <div class="case-study-body">
+            <ol class="poc-list">
+              <li>
+                <strong>Inbound and outbound call automation</strong>
+                <p>Used ElevenLabs Agents to answer incoming calls and place outgoing calls.</p>
+              </li>
+              <li>
+                <strong>Data extraction and summary generation</strong>
+                <p>Extracted data and used it to generate a summary.</p>
+              </li>
+              <li>
+                <strong>Voice-driven form filling</strong>
+                <p>Extracted information from spoken input and populated the corresponding form fields.</p>
+              </li>
             </ol>
-          </figure>
-          <p>The PDF pipeline ingests documents, splits them into chunks, and indexes embeddings for semantic retrieval. Tools connect through gRPC, and Neo4j and Graphiti support persistent conversation context.</p>
-        </article>
-        <article class="case-study" id="voice-case-study" tabindex="-1">
-          <h4>Voice AI Proofs of Concept</h4>
-          <ol class="poc-list">
-            <li>
-              <strong>Inbound and outbound call automation</strong>
-              <p>Used ElevenLabs Agents to answer incoming calls and place outgoing calls.</p>
-            </li>
-            <li>
-              <strong>Data extraction and summary generation</strong>
-              <p>Extracted data and used it to generate a summary.</p>
-            </li>
-            <li>
-              <strong>Voice-driven form filling</strong>
-              <p>Extracted information from spoken input and populated the corresponding form fields.</p>
-            </li>
-          </ol>
-        </article>
+          </div>
+        </details>
       </div>
     </section>
 

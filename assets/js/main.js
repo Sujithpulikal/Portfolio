@@ -84,3 +84,30 @@ projectFilters.addEventListener('click', (event) => {
 filterProjects('all');
 projectFilters.hidden = false;
 projectCount.hidden = false;
+
+const caseStudyLinks = document.querySelectorAll('.case-link');
+for (const link of caseStudyLinks) {
+  const caseStudy = document.getElementById(link.hash.slice(1));
+  link.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    caseStudy.open = true;
+    if (location.hash !== link.hash) {
+      history.pushState(null, '', link.hash);
+    }
+    caseStudy.scrollIntoView();
+    caseStudy.querySelector('summary').focus({ preventScroll: true });
+  });
+}
+
+function openLinkedCaseStudy() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('details.case-study')) {
+    target.open = true;
+  }
+}
+
+addEventListener('hashchange', openLinkedCaseStudy);
+openLinkedCaseStudy();
