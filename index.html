@@ -109,64 +109,102 @@
 
     <section class="wrap section" id="projects">
       <h2>Projects</h2>
-      <p class="projects-intro">A selection of work across AI, machine learning, and applications. <a href="https://github.com/Sujithpulikal?tab=repositories">Explore all repositories ↗</a></p>
-      <div class="project-filters" role="group" aria-label="Filter projects" hidden>
-        <button type="button" data-filter="all" aria-pressed="true">All projects</button>
-        <button type="button" data-filter="genai" aria-pressed="false">Generative AI</button>
-        <button type="button" data-filter="voice" aria-pressed="false">Voice AI</button>
-        <button type="button" data-filter="ml" aria-pressed="false">Machine learning</button>
-        <button type="button" data-filter="apps" aria-pressed="false">Applications</button>
+      <p class="projects-intro">A selection of work across AI, machine learning, and applications.</p>
+      <div class="project-filters" role="tablist" aria-label="Filter projects" hidden>
+        <button type="button" id="filter-all" class="filter-btn is-active" data-filter="all" role="tab" aria-controls="project-results" aria-selected="true">All</button>
+        <button type="button" id="filter-ai" class="filter-btn" data-filter="ai" role="tab" aria-controls="project-results" aria-selected="false" tabindex="-1">AI &amp; ML</button>
+        <button type="button" id="filter-voice" class="filter-btn" data-filter="voice" role="tab" aria-controls="project-results" aria-selected="false" tabindex="-1">Voice AI</button>
+        <button type="button" id="filter-web" class="filter-btn" data-filter="web" role="tab" aria-controls="project-results" aria-selected="false" tabindex="-1">Web apps</button>
       </div>
       <p class="project-count" role="status" hidden></p>
-      <div class="cards projects">
-        <article class="project-feature" data-category="genai">
-          <img class="project-visual project-cover" src="assets/images/education-platform.webp" alt="" loading="lazy" decoding="async">
-          <p class="meta">Professional project · Jan 2026 – Present</p>
-          <h3>Education Platform</h3>
-          <p>Built a conversational assistant that answers questions over PDFs and queries structured data across MySQL, SQLite, and DuckDB. Multi-agent orchestration handles task decomposition and tool selection, while a knowledge graph preserves context across turns.</p>
-          <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>LangChain</li><li>LangGraph</li><li>DeepAgent</li><li>gRPC</li><li>Neo4j</li><li>Graphiti</li><li>Chroma</li><li>Weaviate</li><li>RAG</li><li>NL2SQL</li><li>MySQL</li><li>SQLite</li><li>DuckDB</li></ul>
-          <a class="case-link" href="#education-case-study">Read the Education Platform case study <span aria-hidden="true">↘</span></a>
-        </article>
-        <article class="project-feature" data-category="genai voice">
-          <div class="project-visual voice-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <p class="meta">Professional project · May 2025 – Dec 2025</p>
-          <h3>Voice AI Proofs of Concept</h3>
-          <p>Built three Voice AI proofs of concept covering inbound and outbound call automation, summary generation from extracted data, and form filling from spoken input.</p>
-          <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>Whisper</li><li>LiveKit</li><li>ElevenLabs</li><li>Twilio</li><li>Streaming STT</li><li>TTS</li><li>LLMs</li><li>Git</li></ul>
-          <a class="case-link" href="#voice-case-study">Read the Voice AI case study <span aria-hidden="true">↘</span></a>
-        </article>
-        <article class="project-feature" data-category="ml">
-          <img class="project-visual project-cover" src="assets/images/intern-predict.webp" alt="" loading="lazy" decoding="async">
-          <p class="meta">Internship project · Dec 2024</p>
-          <h3>Intern Predict</h3>
-          <p>Built a predictive analytics tool for internship management with three modules covering attrition risk, placement outcomes, and lead conversion. Prepared the data, explored patterns, and engineered features to support candidate assessment and placement planning.</p>
-          <ul class="tags" aria-label="Methods"><li>Machine learning</li><li>Predictive analytics</li><li>Data preprocessing</li><li>Exploratory data analysis</li><li>Feature engineering</li></ul>
-          <a class="repo-link" href="https://github.com/Sujithpulikal/internship-prediction-system" aria-label="View the Intern Predict repository on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="project-feature" data-category="ml">
-          <img class="project-visual project-cover" src="assets/images/handwriting.webp" alt="" loading="lazy" decoding="async">
-          <p class="meta">B.Tech college project · Handwriting recognition</p>
-          <h3>ScriptFlow AI</h3>
-          <p>Built a Django application that converts English handwriting from images and scanned PDFs into searchable, editable text. Users can review and correct transcriptions, extract structured fields, and export results in multiple formats. A separate CNN recognizes drawn letters and digits.</p>
-          <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>PyTorch</li><li>TrOCR</li><li>CNN</li><li>Document OCR</li></ul>
-          <a class="repo-link" href="https://github.com/Sujithpulikal/handwritten-document-recognition" aria-label="View the ScriptFlow AI repository on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="project-feature" data-category="apps">
-          <img class="project-visual project-cover" src="assets/images/timetable.webp" alt="" loading="lazy" decoding="async">
-          <p class="meta">B.Tech college project · Dec 2021 – Apr 2022</p>
-          <h3>Timetable Management System</h3>
-          <p>Built a centralized scheduling application for a college of education. Administrators could create and update academic timetables, while teachers and students could view schedules in one place.</p>
-          <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>HTML</li><li>CSS</li></ul>
-          <a class="repo-link" href="https://github.com/Sujithpulikal/timetable-management-system" aria-label="View the Timetable Management System repository on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="project-feature" data-category="apps">
-          <img class="project-visual project-cover" src="assets/images/campus-recruitment.webp" alt="" loading="lazy" decoding="async">
-          <p class="meta">Polytechnic college project · Dec 2019 – May 2020</p>
-          <h3>Campus Recruitment System</h3>
-          <p>Developed a platform connecting students, recruiters, and college administrators. Centralized student records, recruitment opportunities, and placement activities to simplify information sharing and coordination.</p>
-          <ul class="tags" aria-label="Technologies"><li>PHP</li><li>MySQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          <a class="repo-link" href="https://github.com/Sujithpulikal/campus-recruitment-system" aria-label="View the Campus Recruitment System repository on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
-        </article>
+      <div id="project-results" role="tabpanel" aria-labelledby="filter-all" tabindex="0">
+        <div class="project-group" data-project-group>
+          <h3 class="project-group-title">Featured projects</h3>
+          <div class="cards projects">
+            <article class="project-feature" data-category="ai" data-order="1">
+              <img class="project-visual project-cover" src="assets/images/education-platform.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+              <p class="meta">Professional project · Jan 2026 – Present</p>
+              <h3>Education Platform</h3>
+              <p>Built a conversational assistant that answers questions over PDFs and queries structured data across MySQL, SQLite, and DuckDB. Multi-agent orchestration handles task decomposition and tool selection, while a knowledge graph preserves context across turns.</p>
+              <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>LangChain</li><li>LangGraph</li><li>DeepAgent</li><li>gRPC</li><li>Neo4j</li><li>Graphiti</li><li>Chroma</li><li>Weaviate</li><li>RAG</li><li>NL2SQL</li><li>MySQL</li><li>SQLite</li><li>DuckDB</li></ul>
+              <a class="case-link" href="#education-case-study">Read the Education Platform case study <span aria-hidden="true">↘</span></a>
+            </article>
+            <article class="project-feature" data-category="ai voice" data-order="2">
+              <img class="project-visual project-cover" src="assets/images/voice-ai.webp" alt="Illustration of a microphone, sound wave, and speech bubble" width="2172" height="724" loading="lazy" decoding="async">
+              <p class="meta">Professional project · May 2025 – Dec 2025</p>
+              <h3>Voice AI Proofs of Concept</h3>
+              <p>Built three Voice AI proofs of concept covering inbound and outbound call automation, summary generation from extracted data, and form filling from spoken input.</p>
+              <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>Whisper</li><li>LiveKit</li><li>ElevenLabs</li><li>Twilio</li><li>Streaming STT</li><li>TTS</li><li>LLMs</li><li>Git</li></ul>
+              <a class="case-link" href="#voice-case-study">Read the Voice AI case study <span aria-hidden="true">↘</span></a>
+            </article>
+            <article class="project-feature" data-category="ai" data-order="3">
+              <img class="project-visual project-cover" src="assets/images/intern-predict.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+              <p class="meta">Internship project · Dec 2024</p>
+              <h3>Intern Predict</h3>
+              <p>Built a predictive analytics tool for internship management with three modules covering attrition risk, placement outcomes, and lead conversion. Prepared the data, explored patterns, and engineered features to support candidate assessment and placement planning.</p>
+              <ul class="tags" aria-label="Methods"><li>Machine learning</li><li>Predictive analytics</li><li>Data preprocessing</li><li>Exploratory data analysis</li><li>Feature engineering</li></ul>
+              <a class="repo-link" href="https://github.com/Sujithpulikal/internship-prediction-system" aria-label="View the Intern Predict repository on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+        </div>
+        <div class="project-group more-projects" data-project-group>
+          <h3 class="project-group-title">More projects</h3>
+          <div class="cards projects">
+            <article class="project-feature" data-category="ai web" data-order="4">
+              <img class="project-visual project-cover" src="assets/images/handwriting.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+              <p class="meta">B.Tech college project · 2023</p>
+              <h3>ScriptFlow AI</h3>
+              <p>Built a Django application that converts English handwriting from images and scanned PDFs into searchable, editable text. Users can review and correct transcriptions, extract structured fields, and export results in multiple formats. A separate CNN recognizes drawn letters and digits.</p>
+              <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>PyTorch</li><li>TrOCR</li><li>CNN</li><li>Document OCR</li></ul>
+              <a class="repo-link" href="https://github.com/Sujithpulikal/handwritten-document-recognition" aria-label="View the ScriptFlow AI repository on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="project-feature" data-category="web" data-order="5">
+              <img class="project-visual project-cover" src="assets/images/timetable.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+              <p class="meta">B.Tech college project · Dec 2021 – Apr 2022</p>
+              <h3>Timetable Management System</h3>
+              <p>Built a centralized scheduling application for a college of education. Administrators could create and update academic timetables, while teachers and students could view schedules in one place.</p>
+              <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>HTML</li><li>CSS</li></ul>
+              <a class="repo-link" href="https://github.com/Sujithpulikal/timetable-management-system" aria-label="View the Timetable Management System repository on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="project-feature" data-category="web" data-order="6">
+              <img class="project-visual project-cover" src="assets/images/campus-recruitment.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+              <p class="meta">Polytechnic college project · Dec 2019 – May 2020</p>
+              <h3>Campus Recruitment System</h3>
+              <p>Developed a platform connecting students, recruiters, and college administrators. Centralized student records, recruitment opportunities, and placement activities to simplify information sharing and coordination.</p>
+              <ul class="tags" aria-label="Technologies"><li>PHP</li><li>MySQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              <a class="repo-link" href="https://github.com/Sujithpulikal/campus-recruitment-system" aria-label="View the Campus Recruitment System repository on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+            </article>
+              </div>
+        </div>
+        <div class="project-group" data-project-group>
+          <h3 class="project-group-title">Learning projects</h3>
+          <div class="cards projects">
+            <article class="project-feature" data-category="ai web" data-order="7">
+              <div class="project-visual study-visual" aria-hidden="true"><span>01</span><strong>AI / AGENTS</strong></div>
+              <p class="meta">Learning project · Agent workflows</p>
+              <h3>SmartBuy AI</h3>
+              <p>Explored agent orchestration by building a shopping assistant that searches a fictional product catalog, compares options, and checks budgets using tool calls.</p>
+              <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>Gemini</li><li>Tool calling</li><li>SQLite</li></ul>
+              <a class="repo-link" href="https://github.com/Sujithpulikal/prompt-engineering-playground" aria-label="View the SmartBuy AI repository on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="project-feature" data-category="ai web" data-order="8">
+              <div class="project-visual study-visual study-visual-document" aria-hidden="true"><span>02</span><strong>AI / DOCUMENTS</strong></div>
+              <p class="meta">Learning project · Agent workflows</p>
+              <h3>Autonomous Document Agent</h3>
+              <p>Built a chat-based document agent that plans, drafts, reviews, and revises content with LangGraph. Users can review the draft and export it as a Word document.</p>
+              <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>SQLite</li><li>python-docx</li></ul>
+              <a class="repo-link" href="https://github.com/Sujithpulikal/autonomous-ai-agent" aria-label="View the Autonomous Document Agent repository on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="project-feature" data-category="ai web" data-order="9">
+              <div class="project-visual study-visual study-visual-movie" aria-hidden="true"><span>03</span><strong>AI / DISCOVERY</strong></div>
+              <p class="meta">Learning project · Semantic search</p>
+              <h3>Gemini Movie Finder</h3>
+              <p>Built a movie discovery app to explore keyword and embedding-based semantic search, Gemini streaming, and conversation history using a local film catalog.</p>
+              <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>Gemini</li><li>Embeddings</li><li>Semantic search</li></ul>
+              <a class="repo-link" href="https://github.com/Sujithpulikal/ai-movie-finder" aria-label="View the Gemini Movie Finder repository on GitHub">View on GitHub <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+        </div>
       </div>
       <div class="case-studies">
         <h3>Featured case studies</h3>

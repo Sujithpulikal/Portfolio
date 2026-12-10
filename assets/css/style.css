@@ -211,7 +211,7 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; }
 
 .project-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
 .project-filters button { border-radius: 2rem; font-size: .88rem; font-weight: 650; }
-.project-filters button[aria-pressed="true"] {
+.project-filters button.is-active {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--accent-text);
@@ -369,12 +369,31 @@ article, .case-study { border-radius: 1.1rem; }
 .organization { font-weight: 600; }
 .timeline ul { max-width: 65ch; }
 .projects-intro { color: var(--muted); max-width: 55rem; margin: -.5rem 0 1.75rem; }
-.projects-intro a { display: inline-block; font-weight: 700; }
 .project-filters { margin-bottom: .25rem; }
 .project-filters button { padding: .55rem .95rem; font-size: .8rem; }
 .project-count { margin-bottom: 1.1rem; }
+.project-group + .project-group { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.project-group-title { margin-bottom: 1.2rem; font-size: clamp(1.4rem, 2.5vw, 1.8rem); }
+.more-projects .project-visual { height: clamp(8rem, 16vw, 11rem); }
+.more-projects h3 { font-size: 1.35rem; }
 .projects article { border-top: 1px solid var(--line); overflow: hidden; }
 .project-visual { height: clamp(11rem, 22vw, 15rem); border-radius: 0; }
+.study-visual {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: .4rem;
+  padding: 1.5rem;
+  overflow: hidden;
+  background: radial-gradient(circle at 80% 25%, #338a79, transparent 35%), linear-gradient(135deg, #122c38, #174c44);
+  color: #d3f9e9;
+}
+.study-visual::after { content: ""; position: absolute; width: 10rem; height: 10rem; right: 10%; top: -2rem; border: 1px solid #c1f8e55c; border-radius: 50%; box-shadow: 0 0 0 2rem #c1f8e512, 0 0 0 4rem #c1f8e50a; }
+.study-visual span { font: 700 .75rem/1 ui-monospace, monospace; opacity: .75; }
+.study-visual strong { position: relative; font: 700 clamp(1.1rem, 2vw, 1.5rem)/1.2 ui-monospace, monospace; letter-spacing: .06em; }
+.study-visual-document { background: radial-gradient(circle at 80% 25%, #586fa2, transparent 35%), linear-gradient(135deg, #172a3d, #313f65); }
+.study-visual-movie { background: radial-gradient(circle at 80% 25%, #a96c75, transparent 35%), linear-gradient(135deg, #362535, #65404d); }
 .projects h3 { font-size: clamp(1.4rem, 2.3vw, 1.8rem); }
 .projects article > p:not(.meta) { font-size: .96rem; line-height: 1.7; }
 .repo-link {

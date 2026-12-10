@@ -61,6 +61,8 @@ const projectFilters = document.querySelector('.project-filters');
 const filterButtons = projectFilters.querySelectorAll('button');
 const projectCards = document.querySelectorAll('.projects [data-category]');
 const projectCount = document.querySelector('.project-count');
+const projectGroups = document.querySelectorAll('[data-project-group]');
+const projectResults = document.querySelector('#project-results');
 
 function filterProjects(category) {
   let visible = 0;
@@ -69,7 +71,14 @@ function filterProjects(category) {
     visible += Number(!card.hidden);
   }
   for (const button of filterButtons) {
-    button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+    const selected = button.dataset.filter === category;
+    button.setAttribute('aria-selected', String(selected));
+    button.classList.toggle('is-active', selected);
+    button.tabIndex = selected ? 0 : -1;
+    if (selected) projectResults.setAttribute('aria-labelledby', button.id);
+  }
+  for (const group of projectGroups) {
+    group.hidden = !group.querySelector('[data-category]:not([hidden])');
   }
   projectCount.textContent = `Showing ${visible} of ${projectCards.length} projects`;
 }
@@ -79,6 +88,20 @@ projectFilters.addEventListener('click', (event) => {
   if (button) {
     filterProjects(button.dataset.filter);
   }
+});
+
+projectFilters.addEventListener('keydown', (event) => {
+  const current = [...filterButtons].indexOf(document.activeElement);
+  if (current < 0) return;
+  let next;
+  if (event.key === 'ArrowRight') next = (current + 1) % filterButtons.length;
+  else if (event.key === 'ArrowLeft') next = (current - 1 + filterButtons.length) % filterButtons.length;
+  else if (event.key === 'Home') next = 0;
+  else if (event.key === 'End') next = filterButtons.length - 1;
+  else return;
+  event.preventDefault();
+  filterButtons[next].focus();
+  filterProjects(filterButtons[next].dataset.filter);
 });
 
 filterProjects('all');
