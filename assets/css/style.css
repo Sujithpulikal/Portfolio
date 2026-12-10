@@ -372,10 +372,6 @@ article, .case-study { border-radius: 1.1rem; }
 .project-filters { margin-bottom: .25rem; }
 .project-filters button { padding: .55rem .95rem; font-size: .8rem; }
 .project-count { margin-bottom: 1.1rem; }
-.project-group + .project-group { margin-top: clamp(2.5rem, 5vw, 4rem); }
-.project-group-title { margin-bottom: 1.2rem; font-size: clamp(1.4rem, 2.5vw, 1.8rem); }
-.more-projects .project-visual { height: clamp(8rem, 16vw, 11rem); }
-.more-projects h3 { font-size: 1.35rem; }
 .projects article { border-top: 1px solid var(--line); overflow: hidden; }
 .project-visual { height: clamp(11rem, 22vw, 15rem); border-radius: 0; }
 .study-visual {

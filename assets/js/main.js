@@ -59,15 +59,14 @@ theme.hidden = false;
 
 const projectFilters = document.querySelector('.project-filters');
 const filterButtons = projectFilters.querySelectorAll('button');
-const projectCards = document.querySelectorAll('.projects [data-category]');
+const projectCards = document.querySelectorAll('.projects [data-project-type]');
 const projectCount = document.querySelector('.project-count');
-const projectGroups = document.querySelectorAll('[data-project-group]');
 const projectResults = document.querySelector('#project-results');
 
 function filterProjects(category) {
   let visible = 0;
   for (const card of projectCards) {
-    card.hidden = category !== 'all' && !card.dataset.category.split(' ').includes(category);
+    card.hidden = category !== 'all' && card.dataset.projectType !== category;
     visible += Number(!card.hidden);
   }
   for (const button of filterButtons) {
@@ -76,9 +75,6 @@ function filterProjects(category) {
     button.classList.toggle('is-active', selected);
     button.tabIndex = selected ? 0 : -1;
     if (selected) projectResults.setAttribute('aria-labelledby', button.id);
-  }
-  for (const group of projectGroups) {
-    group.hidden = !group.querySelector('[data-category]:not([hidden])');
   }
   projectCount.textContent = `Showing ${visible} of ${projectCards.length} projects`;
 }
