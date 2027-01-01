@@ -184,114 +184,89 @@
           <a class="repo-link" href="https://github.com/Sujithpulikal/ai-movie-finder" aria-label="View the Gemini Movie Finder repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </article>
       </div>
-      <div class="case-studies">
+      <div class="case-studies" id="case-studies">
         <h3>Featured case studies</h3>
         <details class="case-study" id="education-case-study">
-          <summary>Education Platform</summary>
+          <summary>Education Platform <span>Answering questions across PDFs and databases</span></summary>
           <div class="case-study-body">
-            <p>Users needed one conversational interface for questions about PDF documents and structured data. I built the chatbot, PDF retrieval pipeline, and natural language to SQL workflow, and integrated knowledge graph memory for multi-turn conversations.</p>
+            <h4>The problem</h4>
+            <p>Users needed to find explanations in PDFs and compare figures in databases. They wanted to ask about both in one conversation without repeating the context of each question.</p>
+            <h4>How I solved it</h4>
+            <p>I built a document search tool and a tool that translates questions into SQL, then connected them through gRPC. I indexed PDF passages for semantic search and used Neo4j and Graphiti to remember earlier topics.</p>
             <figure class="architecture">
-              <figcaption>How a question is answered</figcaption>
+              <figcaption>How the assistant answers a question</figcaption>
               <ol class="architecture-flow">
-                <li><strong>User question</strong><span>Conversational input</span></li>
-                <li><strong>Agent routing</strong><span>LangGraph and DeepAgent select a tool</span></li>
-                <li><strong>Retrieve data</strong><span>Search PDFs with Chroma or Weaviate, or query a SQL database</span></li>
-                <li><strong>Generate answer</strong><span>Use retrieved context and graph memory</span></li>
+                <li><strong>Read the question</strong><span>Use conversation history to interpret follow-ups.</span></li>
+                <li><strong>Choose a tool</strong><span>LangGraph and DeepAgent route the request to document search or SQL.</span></li>
+                <li><strong>Retrieve evidence</strong><span>Find relevant passages in Chroma or Weaviate, or run a SQL query.</span></li>
+                <li><strong>Return an answer</strong><span>Use the retrieved passages or records to answer in plain language.</span></li>
               </ol>
             </figure>
-            <p>The PDF pipeline ingests documents, splits them into chunks, and indexes embeddings for semantic retrieval. Tools connect through gRPC, and Neo4j and Graphiti support persistent conversation context.</p>
+            <h4>Result</h4>
+            <p>Users can move between document questions and data comparisons in the same chat without writing SQL or choosing a database.</p>
             <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>LangChain</li><li>LangGraph</li><li>DeepAgent</li><li>gRPC</li><li>Neo4j</li><li>Graphiti</li><li>Chroma</li><li>Weaviate</li><li>RAG</li><li>NL2SQL</li><li>MySQL</li><li>SQLite</li><li>DuckDB</li></ul>
           </div>
         </details>
         <details class="case-study" id="voice-case-study">
-          <summary>Voice AI Proofs of Concept</summary>
+          <summary>Voice AI Proofs of Concept <span>Handling calls, summarizing speech, and filling forms</span></summary>
           <div class="case-study-body">
-            <ol class="poc-list">
-              <li>
-                <strong>Inbound and outbound call automation</strong>
-                <p>Built a voice calling workflow using Twilio and ElevenLabs Agents to answer inbound calls. The proof of concept also used ElevenLabs Agents to place outbound calls and handle spoken conversations.</p>
-                <figure class="architecture">
-                  <figcaption>Inbound call flow</figcaption>
-                  <ol class="architecture-flow">
-                    <li><strong>Incoming call</strong><span>A caller starts the conversation</span></li>
-                    <li><strong>Twilio</strong><span>Handles the inbound call</span></li>
-                    <li><strong>ElevenLabs Agent</strong><span>Handles the voice conversation</span></li>
-                    <li><strong>Spoken response</strong><span>The caller receives a voice reply</span></li>
-                  </ol>
-                </figure>
-                <figure class="architecture">
-                  <figcaption>Outbound call flow</figcaption>
-                  <ol class="architecture-flow">
-                    <li><strong>Outbound call</strong><span>The call is initiated</span></li>
-                    <li><strong>ElevenLabs Agent</strong><span>Places the outgoing call</span></li>
-                    <li><strong>Recipient answers</strong><span>The voice conversation begins</span></li>
-                    <li><strong>Spoken conversation</strong><span>The agent responds to the recipient</span></li>
-                  </ol>
-                </figure>
-              </li>
-              <li>
-                <strong>Data extraction and summary generation</strong>
-                <p>Built a workflow that converts a person's speech to text using speech-to-text (STT), then sends the transcription to an LLM to generate a summary.</p>
-                <figure class="architecture">
-                  <figcaption>Voice-to-summary flow</figcaption>
-                  <ol class="architecture-flow">
-                    <li><strong>Spoken input</strong><span>A person provides information by voice</span></li>
-                    <li><strong>Speech-to-text</strong><span>Speech is converted into text</span></li>
-                    <li><strong>LLM</strong><span>Processes the transcription</span></li>
-                    <li><strong>Summary</strong><span>Key information is summarized</span></li>
-                  </ol>
-                </figure>
-              </li>
-              <li>
-                <strong>Voice-driven form filling</strong>
-                <p>Built a voice-driven workflow that converts speech to text, then uses an LLM to extract information and map it to the appropriate form fields.</p>
-                <figure class="architecture">
-                  <figcaption>Voice-to-form flow</figcaption>
-                  <ol class="architecture-flow">
-                    <li><strong>Spoken input</strong><span>A person provides information by voice</span></li>
-                    <li><strong>Speech-to-text</strong><span>Speech is converted into text</span></li>
-                    <li><strong>LLM</strong><span>Extracts the relevant information</span></li>
-                    <li><strong>Form fields</strong><span>Information is mapped to the form</span></li>
-                  </ol>
-                </figure>
-              </li>
-            </ol>
+            <h4>The problem</h4>
+            <p>Callers need a timely spoken response. Teams working with the conversation afterward need either a short summary or specific answers they can enter into a form.</p>
+            <h4>How I solved it</h4>
+            <p>I built three prototypes. For live calls, I connected Twilio to ElevenLabs Agents for inbound conversations and used ElevenLabs to place outbound calls. For the other two prototypes, I transcribed speech and used a language model to summarize the transcript or extract values for a form.</p>
+            <figure class="architecture">
+              <figcaption>From spoken answers to a completed form</figcaption>
+              <ol class="architecture-flow">
+                <li><strong>Capture speech</strong><span>Let the person give their answers in their own words.</span></li>
+                <li><strong>Transcribe audio</strong><span>Convert the spoken answers into text.</span></li>
+                <li><strong>Extract details</strong><span>Identify the values that match the requested form fields.</span></li>
+                <li><strong>Fill the form</strong><span>Place each extracted value in its matching field.</span></li>
+              </ol>
+            </figure>
+            <h4>Result</h4>
+            <p>The prototypes demonstrated two-way phone conversations, summaries of spoken input, and form filling without manual transcription.</p>
             <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>Whisper</li><li>LiveKit</li><li>ElevenLabs</li><li>Twilio</li><li>Streaming STT</li><li>TTS</li><li>LLMs</li><li>Git</li></ul>
           </div>
         </details>
         <details class="case-study" id="retailmind-case-study">
-          <summary>RetailMind AI</summary>
+          <summary>RetailMind AI <span>Keeping stock forecasts consistent across the dashboard and assistant</span></summary>
           <div class="case-study-body">
-            <h4>Will the store have enough stock next week?</h4>
-            <p>I built RetailMind AI so a store manager could trace a predicted shortage back to the previous week’s sales. I chose a simple forecasting rule that accounts for weekday patterns and is easy to check by hand.</p>
+            <h4>The problem</h4>
+            <p>A store manager needs to know which products might run out next week. If the dashboard and assistant calculate demand separately, they can give different answers to the same question.</p>
+            <h4>How I solved it</h4>
+            <p>I built one Python service to calculate demand and stock shortages. Both the React dashboard and the assistant fetch the results through FastAPI and gRPC, so the forecasting logic lives in one place.</p>
             <figure class="architecture">
-              <figcaption>Sample forecast for mechanical keyboards · 1–7 January</figcaption>
+              <figcaption>From sales history to a stock forecast</figcaption>
               <ol class="architecture-flow">
-                <li><strong>70 sold</strong><span>Daily keyboard sales ranged from 6 to 14 units last week.</span></li>
-                <li><strong>70 expected</strong><span>Each day’s forecast repeats sales from the same weekday last week.</span></li>
-                <li><strong>34 in stock</strong><span>The forecast assumes no new deliveries during the week.</span></li>
-                <li><strong>36 units short</strong><span>The store needs 36 more keyboards to cover expected demand.</span></li>
+                <li><strong>Load store data</strong><span>Read daily sales and current stock from PostgreSQL or a local sample file.</span></li>
+                <li><strong>Estimate demand</strong><span>Use each weekday’s sales to forecast the same day next week.</span></li>
+                <li><strong>Find shortages</strong><span>Subtract stock on hand from expected demand for each product.</span></li>
+                <li><strong>Answer questions</strong><span>A rule-based LangGraph workflow matches stock questions to the forecast.</span></li>
               </ol>
             </figure>
-            <p>I kept the forecast calculation in one Python service so the React dashboard and the assistant show the same figures. FastAPI calls the service over gRPC, and a rule-based LangGraph workflow matches stock questions to the forecast. The demo can run from a sample file or a PostgreSQL database.</p>
+            <h4>Result</h4>
+            <p>The dashboard and assistant show the same projected shortage for each product. Managers can see how many additional units they would need if no new deliveries arrive.</p>
             <ul class="tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>gRPC</li><li>Protocol Buffers</li><li>PostgreSQL</li><li>Docker Compose</li></ul>
           </div>
         </details>
         <details class="case-study" id="procureai-case-study">
-          <summary>ProcureAI</summary>
+          <summary>ProcureAI <span>Automating supplier comparisons while keeping managers in control</span></summary>
           <div class="case-study-body">
-            <h4>Why the cheapest laptop quote fell short</h4>
-            <p>I built ProcureAI to show buyers which supplier offers the lowest price that meets their requirements. A LangGraph workflow connects five MCP servers. It checks stock, compares quotes, and retrieves policy documents in parallel before pausing for a manager’s decision.</p>
+            <h4>The problem</h4>
+            <p>Buyers need to check existing stock, compare suppliers, and apply purchasing rules before requesting approval. A quote can change while a manager is reviewing it.</p>
+            <h4>How I solved it</h4>
+            <p>I connected five MCP servers with LangGraph and separated the tools that gather information from the tools that record orders. The workflow saves the selected quote and pauses until a manager approves or rejects it.</p>
             <figure class="architecture">
-              <figcaption>Sample purchase request · 10 laptops within ₹7 lakh</figcaption>
+              <figcaption>From purchase request to approval</figcaption>
               <ol class="architecture-flow">
-                <li><strong>8 laptops needed</strong><span>The team already has 2 of the 10 laptops in stock.</span></li>
-                <li><strong>₹58,900 each</strong><span>Pixel Works offers two years of warranty. The policy requires three.</span></li>
-                <li><strong>₹62,000 each</strong><span>Northstar meets the warranty requirement and can supply all 8 laptops.</span></li>
-                <li><strong>₹4,96,000 total</strong><span>The manager can review the quote and policy, with ₹2,04,000 left in the budget.</span></li>
+                <li><strong>Gather evidence</strong><span>Check inventory, compare quotes, and retrieve policy documents in parallel.</span></li>
+                <li><strong>Apply the rules</strong><span>Python checks the remaining quantity, budget, and warranty requirements.</span></li>
+                <li><strong>Request approval</strong><span>Show the manager the eligible quote and the policy behind it.</span></li>
+                <li><strong>Recheck the quote</strong><span>After approval, verify the price and quantity again before recording the order.</span></li>
               </ol>
             </figure>
-            <p>Python enforces the purchasing rules. Once a manager approves a quote, the purchase service checks it again and requests fresh approval if anything has changed. I used the request ID to prevent duplicate orders if someone retries after an email draft fails to save. The demo simulates the order and keeps the draft local.</p>
+            <h4>Result</h4>
+            <p>A changed quote requires fresh approval. For an unchanged quote, the demo records a simulated order and saves an email draft. I used the request ID to prevent duplicate orders if the draft needs a retry.</p>
             <ul class="tags" aria-label="Technologies"><li>React</li><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>MCP</li><li>FastMCP</li><li>SQLite</li><li>PostgreSQL</li><li>pgvector</li><li>Weaviate</li><li>Docker Compose</li></ul>
           </div>
         </details>
@@ -303,7 +278,7 @@
       <div class="intro">
         <p>I’m Sujith CP, an AI/ML engineer at ThinkBio.AI in Kochi, India. I started in data science, training and evaluating models. Today I build Python services for conversational AI and real-time voice applications.</p>
         <p>I like working on the details that make a conversation feel natural. A follow-up like “What about last month?” only makes sense if the assistant remembers the original question. On an <a class="case-link" href="#education-case-study">education platform</a>, I combined document search and SQL queries with a knowledge graph so people could ask follow-ups without repeating themselves.</p>
-        <p>In my personal projects, I focus on making recommendations easy to check. <a class="case-link" href="#retailmind-case-study">RetailMind AI</a> shows how sales translate into a stock forecast. <a class="case-link" href="#procureai-case-study">ProcureAI</a> shows why a cheaper supplier might fail a warranty requirement.</p>
+        <p>In my personal projects, I focus on making AI assistants reliable. In <a class="case-link" href="#retailmind-case-study">RetailMind AI</a>, the assistant and dashboard share one forecasting service. In <a class="case-link" href="#procureai-case-study">ProcureAI</a>, the assistant can recommend a supplier, but only a manager can approve an order.</p>
       </div>
     </section>
 
