@@ -111,7 +111,10 @@
           <h3>RetailMind AI</h3>
           <p>A retail dashboard that tracks sales, targets, and attendance. A rule-based assistant answers questions about store performance and a seven-day demand forecast.</p>
           <ul class="tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>gRPC</li><li>PostgreSQL</li><li>Docker</li></ul>
-          <a class="repo-link" href="https://github.com/Sujithpulikal/RetailMind-AI" aria-label="View the RetailMind AI repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          <div class="project-links">
+            <a class="case-link" href="#retailmind-case-study" aria-label="Read the RetailMind AI case study">Read case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="repo-link" href="https://github.com/Sujithpulikal/RetailMind-AI" aria-label="View the RetailMind AI repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
         </article>
         <article data-project-type="personal" data-featured>
           <img class="project-visual project-cover" src="assets/images/procureai.webp" alt="" width="1200" height="400" loading="lazy" decoding="async">
@@ -119,7 +122,10 @@
           <h3>ProcureAI</h3>
           <p>A procurement assistant that checks stock, compares supplier quotes, and looks up policies across five MCP servers. Managers review each simulated order before approval.</p>
           <ul class="tags" aria-label="Technologies"><li>React</li><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>MCP</li><li>SQLite</li><li>PostgreSQL</li><li>Weaviate</li><li>Docker</li></ul>
-          <a class="repo-link" href="https://github.com/Sujithpulikal/procureai-mcp-langgraph" aria-label="View the ProcureAI repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          <div class="project-links">
+            <a class="case-link" href="#procureai-case-study" aria-label="Read the ProcureAI case study">Read case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="repo-link" href="https://github.com/Sujithpulikal/procureai-mcp-langgraph" aria-label="View the ProcureAI repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
         </article>
         <article data-project-type="internship">
           <img class="project-visual project-cover" src="assets/images/intern-predict.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
@@ -253,14 +259,51 @@
             <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>Whisper</li><li>LiveKit</li><li>ElevenLabs</li><li>Twilio</li><li>Streaming STT</li><li>TTS</li><li>LLMs</li><li>Git</li></ul>
           </div>
         </details>
+        <details class="case-study" id="retailmind-case-study">
+          <summary>RetailMind AI</summary>
+          <div class="case-study-body">
+            <h4>Will the store have enough stock next week?</h4>
+            <p>I built RetailMind AI so a store manager could trace a predicted shortage back to the previous week’s sales. I chose a simple forecasting rule that accounts for weekday patterns and is easy to check by hand.</p>
+            <figure class="architecture">
+              <figcaption>Sample forecast for mechanical keyboards · 1–7 January</figcaption>
+              <ol class="architecture-flow">
+                <li><strong>70 sold</strong><span>Daily keyboard sales ranged from 6 to 14 units last week.</span></li>
+                <li><strong>70 expected</strong><span>Each day’s forecast repeats sales from the same weekday last week.</span></li>
+                <li><strong>34 in stock</strong><span>The forecast assumes no new deliveries during the week.</span></li>
+                <li><strong>36 units short</strong><span>The store needs 36 more keyboards to cover expected demand.</span></li>
+              </ol>
+            </figure>
+            <p>I kept the forecast calculation in one Python service so the React dashboard and the assistant show the same figures. FastAPI calls the service over gRPC, and a rule-based LangGraph workflow matches stock questions to the forecast. The demo can run from a sample file or a PostgreSQL database.</p>
+            <ul class="tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>gRPC</li><li>Protocol Buffers</li><li>PostgreSQL</li><li>Docker Compose</li></ul>
+          </div>
+        </details>
+        <details class="case-study" id="procureai-case-study">
+          <summary>ProcureAI</summary>
+          <div class="case-study-body">
+            <h4>Why the cheapest laptop quote fell short</h4>
+            <p>I built ProcureAI to show buyers which supplier offers the lowest price that meets their requirements. A LangGraph workflow connects five MCP servers. It checks stock, compares quotes, and retrieves policy documents in parallel before pausing for a manager’s decision.</p>
+            <figure class="architecture">
+              <figcaption>Sample purchase request · 10 laptops within ₹7 lakh</figcaption>
+              <ol class="architecture-flow">
+                <li><strong>8 laptops needed</strong><span>The team already has 2 of the 10 laptops in stock.</span></li>
+                <li><strong>₹58,900 each</strong><span>Pixel Works offers two years of warranty. The policy requires three.</span></li>
+                <li><strong>₹62,000 each</strong><span>Northstar meets the warranty requirement and can supply all 8 laptops.</span></li>
+                <li><strong>₹4,96,000 total</strong><span>The manager can review the quote and policy, with ₹2,04,000 left in the budget.</span></li>
+              </ol>
+            </figure>
+            <p>Python enforces the purchasing rules. Once a manager approves a quote, the purchase service checks it again and requests fresh approval if anything has changed. I used the request ID to prevent duplicate orders if someone retries after an email draft fails to save. The demo simulates the order and keeps the draft local.</p>
+            <ul class="tags" aria-label="Technologies"><li>React</li><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>MCP</li><li>FastMCP</li><li>SQLite</li><li>PostgreSQL</li><li>pgvector</li><li>Weaviate</li><li>Docker Compose</li></ul>
+          </div>
+        </details>
       </div>
     </section>
 
     <section class="wrap section" id="about">
       <h2>About me</h2>
       <div class="intro">
-        <p>I’m an AI/ML engineer at ThinkBio.AI in Kochi. I build Python services that let people ask questions about documents and databases in everyday language.</p>
-        <p>My work combines retrieval, tool calling, and knowledge graphs so assistants can follow a conversation across multiple questions. I’ve also built voice applications that transcribe speech, summarize calls, and fill out forms.</p>
+        <p>I’m Sujith CP, an AI/ML engineer at ThinkBio.AI in Kochi, India. I started in data science, training and evaluating models. Today I build Python services for conversational AI and real-time voice applications.</p>
+        <p>I like working on the details that make a conversation feel natural. A follow-up like “What about last month?” only makes sense if the assistant remembers the original question. On an <a class="case-link" href="#education-case-study">education platform</a>, I combined document search and SQL queries with a knowledge graph so people could ask follow-ups without repeating themselves.</p>
+        <p>In my personal projects, I focus on making recommendations easy to check. <a class="case-link" href="#retailmind-case-study">RetailMind AI</a> shows how sales translate into a stock forecast. <a class="case-link" href="#procureai-case-study">ProcureAI</a> shows why a cheaper supplier might fail a warranty requirement.</p>
       </div>
     </section>
 
