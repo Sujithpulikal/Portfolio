@@ -2,10 +2,11 @@
 
 A static portfolio for Sujith CP, an AI/ML engineer. The site uses HTML, CSS, and vanilla JavaScript.
 
-- Edit portfolio content in `index.html`.
+- Edit portfolio content in `index.html`. Mark a project with `data-featured` to show it in the default Projects view.
 - Update the layout and color themes in `assets/css/style.css`.
-- Update theme and mobile navigation behavior in `assets/js/main.js`.
-- Replace the initials favicon in `assets/images/favicon.svg`.
+- Update theme, navigation, and project filters in `assets/js/main.js`.
+- The hero graphic is drawn in `assets/js/mesh.js`. The header logo and favicon share `assets/images/favicon.svg`.
+- Inter is served locally from `assets/fonts/` under the [SIL Open Font License](assets/fonts/Inter-LICENSE.txt).
 
 ## Local preview
 

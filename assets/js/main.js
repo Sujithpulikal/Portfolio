@@ -2,7 +2,7 @@ const theme = document.querySelector('#theme');
 const menu = document.querySelector('#menu');
 const navigation = document.querySelector('#site-nav');
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-const compactLayout = matchMedia('(max-width: 57.999rem)');
+const compactLayout = matchMedia('(width < 66rem)');
 const root = document.documentElement;
 
 try {
@@ -17,6 +17,7 @@ try {
 function syncTheme() {
   const activeTheme = root.dataset.theme ?? (systemTheme.matches ? 'dark' : 'light');
   theme.setAttribute('aria-pressed', String(activeTheme === 'dark'));
+  theme.title = activeTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
 }
 
 theme.addEventListener('click', () => {
@@ -35,21 +36,28 @@ function syncMenu(open = false) {
   navigation.hidden = compactLayout.matches && !open;
 }
 
-menu.addEventListener('click', () => syncMenu(navigation.hidden));
-compactLayout.addEventListener('change', () => syncMenu());
-navigation.addEventListener('click', (event) => {
-  if (compactLayout.matches && event.target.closest('a')) {
-    syncMenu();
-    const destination = document.querySelector(event.target.hash);
-    destination.setAttribute('tabindex', '-1');
-    destination.focus({ preventScroll: true });
+menu.addEventListener('click', (event) => {
+  syncMenu(navigation.hidden);
+  if (!navigation.hidden && event.detail === 0) {
+    navigation.querySelector('a').focus({ preventScroll: true });
   }
 });
-document.querySelector('.site-header').addEventListener('keydown', (event) => {
+compactLayout.addEventListener('change', () => syncMenu());
+const header = document.querySelector('.site-header');
+header.addEventListener('click', (event) => {
+  if (compactLayout.matches && event.target.closest('a')) syncMenu();
+});
+header.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && compactLayout.matches && !navigation.hidden) {
     syncMenu();
     menu.focus();
   }
+});
+header.addEventListener('focusout', (event) => {
+  if (compactLayout.matches && event.relatedTarget && !header.contains(event.relatedTarget)) syncMenu();
+});
+document.addEventListener('click', (event) => {
+  if (compactLayout.matches && !navigation.hidden && !header.contains(event.target)) syncMenu();
 });
 
 systemTheme.addEventListener('change', syncTheme);
@@ -66,13 +74,14 @@ const projectResults = document.querySelector('#project-results');
 function filterProjects(category) {
   let visible = 0;
   for (const card of projectCards) {
-    card.hidden = category !== 'all' && card.dataset.projectType !== category;
+    card.hidden = category === 'featured'
+      ? !card.hasAttribute('data-featured')
+      : category !== 'all' && card.dataset.projectType !== category;
     visible += Number(!card.hidden);
   }
   for (const button of filterButtons) {
     const selected = button.dataset.filter === category;
     button.setAttribute('aria-selected', String(selected));
-    button.classList.toggle('is-active', selected);
     button.tabIndex = selected ? 0 : -1;
     if (selected) projectResults.setAttribute('aria-labelledby', button.id);
   }
@@ -100,9 +109,9 @@ projectFilters.addEventListener('keydown', (event) => {
   filterProjects(filterButtons[next].dataset.filter);
 });
 
-filterProjects('all');
+document.querySelector('#filter-all').textContent = `All (${projectCards.length})`;
+filterProjects('featured');
 projectFilters.hidden = false;
-projectCount.hidden = false;
 
 const caseStudyLinks = document.querySelectorAll('.case-link');
 for (const link of caseStudyLinks) {
@@ -131,12 +140,11 @@ function openLinkedCaseStudy() {
 addEventListener('hashchange', openLinkedCaseStudy);
 openLinkedCaseStudy();
 
-const sectionLinks = [...navigation.querySelectorAll('a')];
+const sectionLinks = [...navigation.querySelectorAll('a'), header.querySelector('a[href="#contact"]')];
 const sections = sectionLinks.map((link) => document.getElementById(link.hash.slice(1)));
-const header = document.querySelector('.site-header');
 
 function updateCurrentSection() {
-  const readingLine = (compactLayout.matches ? 0 : header.offsetHeight) + innerHeight * 0.24;
+  const readingLine = header.offsetHeight + innerHeight * 0.24;
   let current = -1;
   for (const [index, section] of sections.entries()) {
     if (section.getBoundingClientRect().top > readingLine) {
