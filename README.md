@@ -1,10 +1,10 @@
 # Sujith CP portfolio
 
-A static portfolio for Sujith CP, an AI/ML engineer. The site uses HTML, CSS, and vanilla JavaScript.
+A static portfolio for Sujith CP, an AI/ML Engineer. The site uses HTML, CSS, and vanilla JavaScript.
 
-- Edit portfolio content in `index.html`. Mark a project with `data-featured` to show it in the default Projects view.
+- Edit portfolio content in `index.html`. Keep featured cards in `#project-results` and compact cards in `#more-projects`. Each case study link points to the ID of a matching `details` element.
 - Update the layout and color themes in `assets/css/style.css`.
-- Update theme, navigation, project filters, and case study dialogs in `assets/js/main.js`.
+- Update the theme, navigation, project button, and case study links in `assets/js/main.js`. Without JavaScript, all projects are visible and case studies still expand.
 - The hero uses `assets/images/kochi.webp` in light mode and `assets/images/night.webp` in dark mode. The header logo and favicon share `assets/images/favicon.svg`.
 - Project illustrations use `cover.webp`, `archive.webp`, and `internask-print.webp` in `assets/images/`. Each card's `art-*` class selects its illustration in the stylesheet.
 - Inter is served locally from `assets/fonts/` under the [SIL Open Font License](assets/fonts/Inter-LICENSE.txt).
