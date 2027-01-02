@@ -10,8 +10,8 @@
   <title>Sujith CP | AI/ML Engineer</title>
   <link rel="icon" href="assets/images/favicon.svg?v=kochi" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=company-logos">
-  <script src="assets/js/main.js?v=case-study-dialog" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=hero-resume">
+  <script src="assets/js/main.js?v=show-more-projects" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -21,6 +21,7 @@
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.56v-2.24c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.09 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.3 1.2-3.1-.12-.3-.52-1.47.12-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05a4.46 4.46 0 0 1 1.2 3.1c0 4.44-2.7 5.42-5.28 5.71.42.36.79 1.06.79 2.14v3.26c0 .31.2.67.8.56A11.5 11.5 0 0 0 12 .8Z"/></symbol>
@@ -59,7 +60,12 @@
           <p class="role">AI/ML Engineer</p>
           <p class="lead">I build AI assistants that search documents, query databases, and talk with people in real time.</p>
           <div class="actions">
-            <a class="button primary" href="#projects">View projects <svg class="icon down" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <div class="hero-buttons">
+              <a class="button primary" href="#projects">View projects <svg class="icon down" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="button" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf" download type="application/pdf" aria-label="Download resume (PDF)">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download resume
+              </a>
+            </div>
             <div class="socials">
               <a href="https://github.com/Sujithpulikal"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
               <a href="https://www.linkedin.com/in/sujithcp"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
@@ -75,7 +81,7 @@
         <p class="intro">I’m an AI/ML Engineer specializing in retrieval-augmented generation (RAG) and multi-agent systems. I use Python, FastAPI, and LangGraph to build assistants that search documents, translate questions into SQL queries, and use APIs to complete multi-step tasks.</p>
         <div class="resume-actions">
           <a class="button primary" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf" download type="application/pdf" aria-label="Download Resume (PDF)">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
             Download Resume
           </a>
           <a class="button" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf" target="_blank" rel="noopener" type="application/pdf" aria-label="View Resume (PDF, opens in a new tab)">
@@ -397,10 +403,14 @@
           </div>
         </article>
       </div>
+      <button id="show-more-projects" class="button" type="button" aria-expanded="false" aria-controls="more-projects" hidden>
+        <span>Show more projects</span>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
       <div id="more-projects" class="cards compact-projects" role="group" aria-label="Additional projects">
         <article data-project-type="internship">
           <div class="project-visual art-internask" aria-hidden="true"></div>
-          <p class="meta">Internship · Document search</p>
+          <p class="meta">Internship · Dec 2024</p>
           <h3>InternAsk</h3>
           <p>Answers questions about fees, admissions, and internships with links to the original PDF pages.</p>
           <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>Gemini</li><li>RAG</li><li>NumPy</li><li>pypdf</li></ul>
