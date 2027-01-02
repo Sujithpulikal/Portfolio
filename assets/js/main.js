@@ -76,14 +76,13 @@ function updateLocalTime() {
 updateLocalTime();
 setInterval(updateLocalTime, 15000);
 
-// Both filter controls and the disclosure share the same project list.
+// Keep the desktop and mobile filters in sync.
 const projectFilters = document.querySelector('.project-filters');
 const filterButtons = [...projectFilters.querySelectorAll('button')];
 const projectSelect = document.getElementById('project-select');
 const projectCount = document.querySelector('.project-count');
 const projectCards = document.querySelectorAll('#projects [data-project-type]');
 const featuredProjects = document.getElementById('project-results');
-const showMore = document.getElementById('show-more-projects');
 const moreProjects = document.getElementById('more-projects');
 const caseStudies = document.getElementById('case-studies');
 
@@ -108,11 +107,6 @@ function filterProjects(category) {
   moreProjects.hidden = !moreProjects.querySelector('article:not([hidden])');
   caseStudies.hidden = !caseStudies.querySelector('details:not([hidden])');
   projectCount.textContent = `Showing ${visible} of ${projectCards.length} projects`;
-
-  showMore.hidden = category !== 'featured' && category !== 'all';
-  showMore.setAttribute('aria-expanded', String(!moreProjects.hidden));
-  showMore.querySelector('span').textContent = moreProjects.hidden
-    ? 'Show more projects' : 'Show fewer projects';
 }
 
 for (const button of filterButtons) {
@@ -135,7 +129,6 @@ projectFilters.addEventListener('keydown', event => {
   filterProjects(filterButtons[next].dataset.filter);
 });
 projectSelect.addEventListener('change', () => filterProjects(projectSelect.value));
-showMore.addEventListener('click', () => filterProjects(moreProjects.hidden ? 'all' : 'featured'));
 
 // With no JavaScript, all projects remain visible and the controls stay hidden.
 filterProjects('featured');
