@@ -68,7 +68,7 @@
           <div class="actions">
             <div class="hero-buttons">
               <a class="button primary" href="#projects">View projects <svg class="icon down" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="button" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf?v=feathersoft" download type="application/pdf" aria-label="Download resume (PDF)">
+              <a class="button" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf?v=three-voice-pocs" download type="application/pdf" aria-label="Download resume (PDF)">
                 <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download resume
               </a>
             </div>
@@ -84,13 +84,13 @@
     <section class="wrap section" id="about">
       <h2>About me</h2>
       <div>
-        <p class="intro">I’m an AI/ML Engineer specializing in retrieval-augmented generation (RAG) and multi-agent systems. I use Python, FastAPI, and LangGraph to build assistants that search documents, translate questions into SQL queries, and use APIs to complete multi-step tasks.</p>
+        <p class="intro">I’m an AI/ML Engineer with over two years of combined experience in AI engineering and data science, including about two years at Feathersoft. I build retrieval-augmented generation (RAG) applications and multi-agent systems with Python, FastAPI, and LangGraph to search documents, query databases, and complete multi-step tasks through APIs.</p>
         <div class="resume-actions">
-          <a class="button primary" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf?v=feathersoft" download type="application/pdf" aria-label="Download Resume (PDF)">
+          <a class="button primary" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf?v=three-voice-pocs" download type="application/pdf" aria-label="Download Resume (PDF)">
             <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
             Download Resume
           </a>
-          <a class="button" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf?v=feathersoft" target="_blank" rel="noopener" type="application/pdf" aria-label="View Resume (PDF, opens in a new tab)">
+          <a class="button" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf?v=three-voice-pocs" target="_blank" rel="noopener" type="application/pdf" aria-label="View Resume (PDF, opens in a new tab)">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6ZM14 2v6h6M8 12h8m-8 4h5"/></svg>
             View Resume
           </a>
@@ -487,11 +487,11 @@
             <h4>The problem</h4>
             <p>Users needed to find explanations in PDFs and compare figures in databases. They wanted to ask about both in one conversation without repeating the context of each question.</p>
             <h4>How I solved it</h4>
-            <p>I built a document search tool and a tool that translates questions into SQL, then connected them through gRPC. I indexed PDF passages for semantic search. The assistant uses conversation history to handle follow-up questions.</p>
+            <p>I connected document search and a text-to-SQL tool through gRPC and indexed PDF passages for semantic search. The assistant retrieves long-term context through similarity search in Weaviate and uses database-backed checkpoints to retain short-term context.</p>
             <figure class="architecture">
               <figcaption>How the assistant answers a question</figcaption>
               <ol class="architecture-flow">
-                <li><strong>Read the question</strong><span>Use conversation history to interpret follow-ups.</span></li>
+                <li><strong>Restore context</strong><span>Load short-term context from database checkpoints and find relevant long-term context in Weaviate.</span></li>
                 <li><strong>Choose a tool</strong><span>LangGraph and DeepAgent route the request to document search or SQL.</span></li>
                 <li><strong>Retrieve evidence</strong><span>Find relevant passages in Chroma or Weaviate, or run a SQL query.</span></li>
                 <li><strong>Return an answer</strong><span>Use the retrieved passages or records to answer in plain language.</span></li>
@@ -499,7 +499,7 @@
             </figure>
             <h4>Result</h4>
             <p>Users can move between document questions and data comparisons in the same chat without writing SQL or choosing a database.</p>
-            <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>LangChain</li><li>LangGraph</li><li>DeepAgent</li><li>gRPC</li><li>Graphiti</li><li>Chroma</li><li>Weaviate</li><li>RAG</li><li>NL2SQL</li><li>MySQL</li><li>SQLite</li><li>DuckDB</li></ul>
+            <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>LangChain</li><li>LangGraph</li><li>DeepAgent</li><li>gRPC</li><li>Chroma</li><li>Weaviate</li><li>RAG</li><li>NL2SQL</li><li>MySQL</li><li>SQLite</li><li>DuckDB</li></ul>
           </div>
         </details>
         <details class="case-study" name="case-study" id="voice-case-study">
