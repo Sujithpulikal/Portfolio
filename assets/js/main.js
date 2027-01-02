@@ -65,6 +65,18 @@ syncTheme();
 syncMenu();
 theme.hidden = false;
 
+const localTime = document.querySelector('#kochi-time');
+const timeFormat = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit',
+});
+function updateLocalTime() {
+  localTime.textContent = timeFormat.format(new Date()) + ' IST';
+  localTime.hidden = false;
+}
+updateLocalTime();
+setInterval(updateLocalTime, 15000);
+
+const select = document.getElementById('project-select');
 const projectFilters = document.querySelector('.project-filters');
 const filterButtons = projectFilters.querySelectorAll('button');
 const projectCards = document.querySelectorAll('.projects [data-project-type]');
@@ -72,6 +84,7 @@ const projectCount = document.querySelector('.project-count');
 const projectResults = document.querySelector('#project-results');
 
 function filterProjects(category) {
+  select.value = category;
   let visible = 0;
   for (const card of projectCards) {
     card.hidden = category === 'featured'
@@ -110,35 +123,69 @@ projectFilters.addEventListener('keydown', (event) => {
 });
 
 document.querySelector('#filter-all').textContent = `All (${projectCards.length})`;
+for (const button of filterButtons) {
+  select.add(new Option(button.textContent, button.dataset.filter));
+}
+select.addEventListener('change', () => filterProjects(select.value));
+select.hidden = false;
 filterProjects('featured');
 projectFilters.hidden = false;
 
-const caseStudyLinks = document.querySelectorAll('.case-link');
-for (const link of caseStudyLinks) {
-  const caseStudy = document.getElementById(link.hash.slice(1));
-  link.addEventListener('click', (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+// Keep the original case studies in the document for direct links and non-JS visitors.
+const dialog = document.getElementById('case-dialog');
+const studies = document.getElementById('case-studies');
+const heading = document.getElementById('case-heading');
+
+if (dialog.showModal) {
+  studies.hidden = true;
+  const activeStudy = () => document.getElementById(location.hash.slice(1))?.closest('.case-study');
+
+  function showStudy() {
+    const study = activeStudy();
+    if (!study) {
+      if (dialog.open) dialog.close();
       return;
     }
-    event.preventDefault();
-    caseStudy.open = true;
-    if (location.hash !== link.hash) {
-      history.pushState(null, '', link.hash);
-    }
-    caseStudy.scrollIntoView();
-    caseStudy.querySelector('summary').focus({ preventScroll: true });
-  });
-}
-
-function openLinkedCaseStudy() {
-  const target = document.getElementById(location.hash.slice(1));
-  if (target?.matches('details.case-study')) {
-    target.open = true;
+    const summary = study.querySelector('summary');
+    heading.textContent = summary.firstChild.textContent.trim();
+    dialog.querySelector('.case-study-body')?.remove();
+    const body = study.querySelector('.case-study-body').cloneNode(true);
+    const subtitle = document.createElement('p');
+    subtitle.className = 'case-subtitle';
+    subtitle.textContent = summary.querySelector('span').textContent;
+    body.prepend(subtitle);
+    dialog.append(body);
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
   }
-}
 
-addEventListener('hashchange', openLinkedCaseStudy);
-openLinkedCaseStudy();
+  document.querySelectorAll('.case-link').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState({ fromProject: true }, '', link.hash);
+      showStudy();
+    });
+  });
+
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    if (!activeStudy()) return;
+    if (history.state?.fromProject) history.back();
+    else {
+      history.replaceState(null, '', '#projects');
+      document.querySelector('#projects').scrollIntoView();
+    }
+  });
+  addEventListener('hashchange', showStudy);
+  showStudy();
+}
 
 const sectionLinks = [...navigation.querySelectorAll('a'), header.querySelector('a[href="#contact"]')];
 const sections = sectionLinks.map((link) => document.getElementById(link.hash.slice(1)));

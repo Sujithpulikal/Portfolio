@@ -8,11 +8,10 @@
   <meta property="og:description" content="Production generative AI, retrieval systems and real-time voice applications.">
   <meta property="og:type" content="website">
   <title>Sujith CP | AI/ML Engineer</title>
-  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/images/favicon.svg?v=kochi" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/mesh.js" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=kochi">
+  <script src="assets/js/main.js?v=kochi" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,9 +28,8 @@
   </svg>
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="#home"><img src="assets/images/favicon.svg" width="34" height="34" alt="">Sujith CP</a>
+      <a class="brand" href="#home"><img src="assets/images/favicon.svg?v=kochi" width="34" height="34" alt="">Sujith CP</a>
       <nav id="site-nav" aria-label="Main navigation">
-        <a href="#home">Home</a>
         <a href="#projects">Projects</a>
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
@@ -56,10 +54,10 @@
     <section id="home" class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Kochi, India</p>
+          <p class="location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Kochi, India <time id="kochi-time" hidden></time></p>
           <h1>Sujith CP<span>.</span></h1>
           <p class="role">AI/ML Engineer</p>
-          <p class="lead">I build AI assistants that search documents, query databases, and handle real-time voice conversations.</p>
+          <p class="lead">I build AI assistants that search documents, query databases, and talk with people in real time.</p>
           <div class="actions">
             <a class="button primary" href="#projects">View projects <svg class="icon down" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <div class="socials">
@@ -68,15 +66,13 @@
             </div>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <canvas id="mesh"></canvas>
-        </div>
       </div>
     </section>
 
     <section class="wrap section" id="projects">
       <div class="project-heading">
         <h2>Projects</h2>
+        <select id="project-select" aria-label="Filter projects" aria-controls="project-results" hidden></select>
         <div class="project-filters" role="tablist" aria-label="Filter projects" hidden>
           <button type="button" id="filter-featured" data-filter="featured" role="tab" aria-controls="project-results" aria-selected="true">Featured</button>
           <button type="button" id="filter-all" data-filter="all" role="tab" aria-controls="project-results" aria-selected="false" tabindex="-1">All</button>
@@ -90,56 +86,56 @@
       <p class="project-count sr-only" role="status"></p>
       <div id="project-results" class="cards projects" role="tabpanel" aria-labelledby="filter-featured" tabindex="0">
         <article data-project-type="professional" data-featured>
-          <img class="project-visual project-cover" src="assets/images/education-platform.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+          <div class="project-visual art-education" aria-hidden="true"></div>
           <p class="meta">Professional · Jan 2026 – Present</p>
           <h3>Education Platform</h3>
-          <p>A conversational assistant that searches PDFs, queries SQL databases, and uses a knowledge graph to remember earlier questions.</p>
-          <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>gRPC</li><li>Neo4j</li><li>RAG</li><li>NL2SQL</li></ul>
+          <p>An assistant that searches PDFs, queries SQL databases, and remembers earlier questions.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>LangGraph</li><li>Neo4j</li><li>RAG</li></ul>
           <a class="case-link" href="#education-case-study" aria-label="Read the Education Platform case study">Read case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
         <article data-project-type="professional" data-featured>
-          <img class="project-visual project-cover" src="assets/images/voice-ai.webp" alt="Illustration of a microphone, sound wave, and speech bubble" width="2172" height="724" loading="lazy" decoding="async">
+          <div class="project-visual art-voice" aria-hidden="true"></div>
           <p class="meta">Professional · May 2025 – Dec 2025</p>
           <h3>Voice AI Proofs of Concept</h3>
-          <p>Three voice prototypes that handle phone calls, turn conversations into summaries, and fill in forms from spoken answers.</p>
-          <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>Whisper</li><li>LiveKit</li><li>ElevenLabs</li><li>Twilio</li></ul>
+          <p>Three prototypes for live phone calls, speech summaries, and hands-free form filling.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>Whisper</li><li>LiveKit</li><li>Twilio</li></ul>
           <a class="case-link" href="#voice-case-study" aria-label="Read the Voice AI case study">Read case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
         <article data-project-type="personal" data-featured>
-          <img class="project-visual project-cover" src="assets/images/relayhire.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+          <div class="project-visual art-relay" aria-hidden="true"></div>
           <p class="meta">Personal · Voice AI for recruitment</p>
           <h3>RelayHire</h3>
-          <p>A recruiting dashboard that uses ElevenLabs Conversational AI for screening calls and interview reminders. Recruiters can review transcripts and schedule interviews from each candidate’s profile.</p>
-          <ul class="tags" aria-label="Technologies"><li>Python</li><li>Flask</li><li>ElevenLabs</li><li>Twilio</li><li>SQLite</li><li>Webhooks</li></ul>
+          <p>Recruiters use ElevenLabs Conversational AI for screening calls and interview reminders.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>Flask</li><li>ElevenLabs</li><li>SQLite</li></ul>
           <div class="project-links">
             <a class="case-link" href="#relayhire-case-study" aria-label="Read the RelayHire case study">Read case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="repo-link" href="https://github.com/Sujithpulikal/RelayHire" aria-label="View the RelayHire repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
           </div>
         </article>
         <article data-project-type="personal" data-featured>
-          <img class="project-visual project-cover" src="assets/images/retailmind.webp" alt="" width="1200" height="400" loading="lazy" decoding="async">
+          <div class="project-visual art-retail" aria-hidden="true"></div>
           <p class="meta">Personal · Retail analytics</p>
           <h3>RetailMind AI</h3>
-          <p>A retail dashboard that tracks sales, targets, and attendance. A rule-based assistant answers questions about store performance and a seven-day demand forecast.</p>
-          <ul class="tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>gRPC</li><li>PostgreSQL</li><li>Docker</li></ul>
+          <p>A dashboard and assistant that share a seven-day demand forecast to flag stock shortages.</p>
+          <ul class="tags" aria-label="Technologies"><li>React</li><li>FastAPI</li><li>LangGraph</li><li>gRPC</li></ul>
           <div class="project-links">
             <a class="case-link" href="#retailmind-case-study" aria-label="Read the RetailMind AI case study">Read case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="repo-link" href="https://github.com/Sujithpulikal/RetailMind-AI" aria-label="View the RetailMind AI repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
           </div>
         </article>
         <article data-project-type="personal" data-featured>
-          <img class="project-visual project-cover" src="assets/images/procureai.webp" alt="" width="1200" height="400" loading="lazy" decoding="async">
+          <div class="project-visual art-procure" aria-hidden="true"></div>
           <p class="meta">Personal · Procurement workflows</p>
           <h3>ProcureAI</h3>
-          <p>A procurement assistant that checks stock, compares supplier quotes, and looks up policies across five MCP servers. Managers review each simulated order before approval.</p>
-          <ul class="tags" aria-label="Technologies"><li>React</li><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>MCP</li><li>SQLite</li><li>PostgreSQL</li><li>Weaviate</li><li>Docker</li></ul>
+          <p>A purchasing assistant that compares suppliers and checks quotes again after a manager approves.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>LangGraph</li><li>MCP</li></ul>
           <div class="project-links">
             <a class="case-link" href="#procureai-case-study" aria-label="Read the ProcureAI case study">Read case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="repo-link" href="https://github.com/Sujithpulikal/procureai-mcp-langgraph" aria-label="View the ProcureAI repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
           </div>
         </article>
         <article data-project-type="internship">
-          <img class="project-visual project-cover" src="assets/images/internask.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+          <div class="project-visual art-internask" aria-hidden="true"></div>
           <p class="meta">Internship · Document search</p>
           <h3>InternAsk</h3>
           <p>Students can ask about courses, internships, fees, and admissions. InternAsk answers from PDF brochures and links to the pages it cites.</p>
@@ -147,7 +143,7 @@
           <a class="repo-link" href="https://github.com/Sujithpulikal/InternAsk" aria-label="View the InternAsk repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </article>
         <article data-project-type="internship">
-          <img class="project-visual project-cover" src="assets/images/intern-predict.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+          <div class="project-visual art-intern" aria-hidden="true"></div>
           <p class="meta">Internship · Dec 2024</p>
           <h3>Internship &amp; Placement Analytics</h3>
           <p>A predictive analytics tool for internship teams to assess attrition risk, estimate placement outcomes, and track lead conversion.</p>
@@ -155,7 +151,7 @@
           <a class="repo-link" href="https://github.com/Sujithpulikal/internship-prediction-system" aria-label="View the Internship and Placement Analytics repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </article>
         <article data-project-type="college">
-          <img class="project-visual project-cover" src="assets/images/handwriting.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+          <div class="project-visual art-writing" aria-hidden="true"></div>
           <p class="meta">B.Tech college project · 2023</p>
           <h3>ScriptFlow AI</h3>
           <p>A handwriting recognition app that converts scans and photos into editable text. Users can correct transcriptions, extract fields, and export the results.</p>
@@ -163,7 +159,7 @@
           <a class="repo-link" href="https://github.com/Sujithpulikal/handwritten-document-recognition" aria-label="View the ScriptFlow AI repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </article>
         <article data-project-type="college">
-          <img class="project-visual project-cover" src="assets/images/timetable.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+          <div class="project-visual art-timetable" aria-hidden="true"></div>
           <p class="meta">B.Tech college project · Dec 2021 – Apr 2022</p>
           <h3>Timetable Management System</h3>
           <p>Built a centralized scheduling application for a college of education. Administrators could create and update academic timetables, while teachers and students could view schedules in one place.</p>
@@ -171,7 +167,7 @@
           <a class="repo-link" href="https://github.com/Sujithpulikal/timetable-management-system" aria-label="View the Timetable Management System repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </article>
         <article data-project-type="college">
-          <img class="project-visual project-cover" src="assets/images/campus-recruitment.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+          <div class="project-visual art-campus" aria-hidden="true"></div>
           <p class="meta">Polytechnic college project · Dec 2019 – May 2020</p>
           <h3>Campus Recruitment System</h3>
           <p>Developed a platform connecting students, recruiters, and college administrators. Centralized student records, recruitment opportunities, and placement activities to simplify information sharing and coordination.</p>
@@ -179,7 +175,7 @@
           <a class="repo-link" href="https://github.com/Sujithpulikal/campus-recruitment-system" aria-label="View the Campus Recruitment System repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </article>
         <article data-project-type="learning">
-          <div class="project-visual study-visual" aria-hidden="true"><strong>AI / AGENTS</strong></div>
+          <div class="project-visual art-shopping" aria-hidden="true"></div>
           <p class="meta">Learning · Agent workflows</p>
           <h3>SmartBuy AI</h3>
           <p>Explored agent orchestration by building a shopping assistant that searches a fictional product catalog, compares options, and checks budgets using tool calls.</p>
@@ -187,7 +183,7 @@
           <a class="repo-link" href="https://github.com/Sujithpulikal/prompt-engineering-playground" aria-label="View the SmartBuy AI repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </article>
         <article data-project-type="learning">
-          <div class="project-visual study-visual study-visual-document" aria-hidden="true"><strong>AI / DOCUMENTS</strong></div>
+          <div class="project-visual art-documents" aria-hidden="true"></div>
           <p class="meta">Learning · Agent workflows</p>
           <h3>Autonomous Document Agent</h3>
           <p>Built a chat-based document agent that plans, drafts, reviews, and revises content with LangGraph. Users can review the draft and export it as a Word document.</p>
@@ -195,7 +191,7 @@
           <a class="repo-link" href="https://github.com/Sujithpulikal/autonomous-ai-agent" aria-label="View the Autonomous Document Agent repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </article>
         <article data-project-type="learning">
-          <div class="project-visual study-visual study-visual-movie" aria-hidden="true"><strong>AI / DISCOVERY</strong></div>
+          <div class="project-visual art-movie" aria-hidden="true"></div>
           <p class="meta">Learning · Semantic search</p>
           <h3>Gemini Movie Finder</h3>
           <p>Built a movie discovery app to explore keyword and embedding-based semantic search, Gemini streaming, and conversation history using a local film catalog.</p>
@@ -203,6 +199,12 @@
           <a class="repo-link" href="https://github.com/Sujithpulikal/ai-movie-finder" aria-label="View the Gemini Movie Finder repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </article>
       </div>
+      <dialog id="case-dialog" aria-labelledby="case-heading">
+        <header class="case-top">
+          <h2 id="case-heading"></h2>
+          <form method="dialog"><button aria-label="Close case study" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+        </header>
+      </dialog>
       <div class="case-studies" id="case-studies">
         <h3>Featured case studies</h3>
         <details class="case-study" id="education-case-study">
