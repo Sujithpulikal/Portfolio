@@ -106,6 +106,17 @@
           <a class="case-link" href="#voice-case-study" aria-label="Read the Voice AI case study">Read case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
         <article data-project-type="personal" data-featured>
+          <img class="project-visual project-cover" src="assets/images/relayhire.webp" alt="" width="2172" height="724" loading="lazy" decoding="async">
+          <p class="meta">Personal · Voice AI for recruitment</p>
+          <h3>RelayHire</h3>
+          <p>A recruiting dashboard that uses ElevenLabs Conversational AI for screening calls and interview reminders. Recruiters can review transcripts and schedule interviews from each candidate’s profile.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>Flask</li><li>ElevenLabs</li><li>Twilio</li><li>SQLite</li><li>Webhooks</li></ul>
+          <div class="project-links">
+            <a class="case-link" href="#relayhire-case-study" aria-label="Read the RelayHire case study">Read case study <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="repo-link" href="https://github.com/Sujithpulikal/RelayHire" aria-label="View the RelayHire repository on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+        </article>
+        <article data-project-type="personal" data-featured>
           <img class="project-visual project-cover" src="assets/images/retailmind.webp" alt="" width="1200" height="400" loading="lazy" decoding="async">
           <p class="meta">Personal · Retail analytics</p>
           <h3>RetailMind AI</h3>
@@ -226,6 +237,27 @@
             <h4>Result</h4>
             <p>The prototypes demonstrated two-way phone conversations, summaries of spoken input, and form filling without manual transcription.</p>
             <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>Whisper</li><li>LiveKit</li><li>ElevenLabs</li><li>Twilio</li><li>Streaming STT</li><li>TTS</li><li>LLMs</li><li>Git</li></ul>
+          </div>
+        </details>
+        <details class="case-study" id="relayhire-case-study">
+          <summary>RelayHire <span>From a screening call to a scheduled interview</span></summary>
+          <div class="case-study-body">
+            <h4>The problem</h4>
+            <p>After a screening call, a recruiter needs to find the candidate’s skills, notice period, and availability without replaying the conversation or copying notes between tools.</p>
+            <h4>How I solved it</h4>
+            <p>I used a server-side API key to connect Flask to ElevenLabs Conversational AI. When a recruiter starts a live call, Flask sends the job title and call purpose to the voice agent, which calls the candidate through Twilio.</p>
+            <figure class="architecture">
+              <figcaption>How RelayHire handles a screening call</figcaption>
+              <ol class="architecture-flow">
+                <li><strong>Confirm consent</strong><span>RelayHire checks for recorded consent and asks the recruiter to confirm the phone number.</span></li>
+                <li><strong>Ask questions</strong><span>The voice agent asks about recent work, practical skills, and interview availability.</span></li>
+                <li><strong>Save the answers</strong><span>Flask verifies the webhook signature and saves the summary, transcript, and answers in SQLite.</span></li>
+                <li><strong>Schedule an interview</strong><span>The recruiter picks a time. RelayHire checks for overlapping interviews for either participant.</span></li>
+              </ol>
+            </figure>
+            <h4>Result</h4>
+            <p>Recruiters can review each call alongside the candidate’s interview history and decide who moves forward. The local demo uses scripted replies so anyone can try the workflow without an API key or a real phone call.</p>
+            <ul class="tags" aria-label="Technologies"><li>Python</li><li>Flask</li><li>ElevenLabs Conversational AI</li><li>Twilio</li><li>REST APIs</li><li>Webhooks</li><li>SQLite</li><li>JavaScript</li></ul>
           </div>
         </details>
         <details class="case-study" id="retailmind-case-study">
