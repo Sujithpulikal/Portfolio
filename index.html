@@ -10,8 +10,8 @@
   <title>Sujith CP | AI/ML Engineer</title>
   <link rel="icon" href="assets/images/favicon.svg?v=kochi" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=skills">
-  <script src="assets/js/main.js?v=skills" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=project-filters">
+  <script src="assets/js/main.js?v=project-filters" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -71,7 +71,19 @@
 
     <section class="wrap section" id="about">
       <h2>About me</h2>
-      <p class="intro">I’m an AI/ML Engineer specializing in retrieval-augmented generation (RAG) and multi-agent systems. I use Python, FastAPI, and LangGraph to build assistants that search documents, translate questions into SQL queries, and use APIs to complete multi-step tasks.</p>
+      <div>
+        <p class="intro">I’m an AI/ML Engineer specializing in retrieval-augmented generation (RAG) and multi-agent systems. I use Python, FastAPI, and LangGraph to build assistants that search documents, translate questions into SQL queries, and use APIs to complete multi-step tasks.</p>
+        <div class="resume-actions">
+          <a class="button primary" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf" download type="application/pdf" aria-label="Download Resume (PDF)">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+            Download Resume
+          </a>
+          <a class="button" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf" target="_blank" rel="noopener" type="application/pdf" aria-label="View Resume (PDF, opens in a new tab)">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6ZM14 2v6h6M8 12h8m-8 4h5"/></svg>
+            View Resume
+          </a>
+        </div>
+      </div>
     </section>
 
     <section class="wrap section" id="skills">
@@ -191,6 +203,19 @@
             <li>Responsive web design</li>
           </ul>
         </article>
+        <article>
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.2a4 4 0 0 1 0 7.6M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+            Collaboration
+          </h3>
+          <ul class="tags">
+            <li>Communication</li>
+            <li>Team collaboration</li>
+            <li>Problem-solving</li>
+            <li>Analytical thinking</li>
+            <li>Adaptability</li>
+          </ul>
+        </article>
       </div>
     </section>
 
@@ -230,7 +255,20 @@
     </section>
 
     <section class="wrap section" id="projects">
-      <h2>Projects</h2>
+      <div class="project-heading">
+        <h2>Projects</h2>
+        <select id="project-select" aria-label="Filter projects" aria-controls="project-results more-projects case-studies" hidden></select>
+        <div class="project-filters" role="toolbar" aria-label="Filter projects" aria-controls="project-results more-projects case-studies" hidden>
+          <button type="button" data-filter="featured">Featured</button>
+          <button type="button" data-filter="all">All</button>
+          <button type="button" data-filter="professional">Professional</button>
+          <button type="button" data-filter="personal">Personal</button>
+          <button type="button" data-filter="internship">Internship</button>
+          <button type="button" data-filter="college">College</button>
+          <button type="button" data-filter="learning">Learning</button>
+        </div>
+      </div>
+      <p class="project-count sr-only" role="status"></p>
       <div class="cards projects" id="project-results" role="group" aria-label="Featured projects">
         <article data-project-type="professional" data-featured>
           <div class="project-visual art-education" aria-hidden="true"></div>

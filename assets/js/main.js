@@ -76,21 +76,76 @@ function updateLocalTime() {
 updateLocalTime();
 setInterval(updateLocalTime, 15000);
 
-// Leave every project readable when scripting is unavailable.
+// Both filter controls and the disclosure share the same project list.
+const projectFilters = document.querySelector('.project-filters');
+const filterButtons = [...projectFilters.querySelectorAll('button')];
+const projectSelect = document.getElementById('project-select');
+const projectCount = document.querySelector('.project-count');
+const projectCards = document.querySelectorAll('#projects [data-project-type]');
+const featuredProjects = document.getElementById('project-results');
 const showMore = document.getElementById('show-more-projects');
 const moreProjects = document.getElementById('more-projects');
-showMore.addEventListener('click', () => {
-  moreProjects.hidden = !moreProjects.hidden;
+const caseStudies = document.getElementById('case-studies');
+
+function filterProjects(category) {
+  projectSelect.value = category;
+  for (const button of filterButtons) {
+    const selected = button.dataset.filter === category;
+    button.setAttribute('aria-pressed', String(selected));
+    button.tabIndex = selected ? 0 : -1;
+  }
+
+  let visible = 0;
+  for (const card of projectCards) {
+    card.hidden = category === 'featured'
+      ? !card.hasAttribute('data-featured')
+      : category !== 'all' && card.dataset.projectType !== category;
+    if (!card.hidden) visible++;
+    const link = card.querySelector('.case-link');
+    if (link) document.getElementById(link.hash.slice(1)).hidden = card.hidden;
+  }
+  featuredProjects.hidden = !featuredProjects.querySelector('article:not([hidden])');
+  moreProjects.hidden = !moreProjects.querySelector('article:not([hidden])');
+  caseStudies.hidden = !caseStudies.querySelector('details:not([hidden])');
+  projectCount.textContent = `Showing ${visible} of ${projectCards.length} projects`;
+
+  showMore.hidden = category !== 'featured' && category !== 'all';
   showMore.setAttribute('aria-expanded', String(!moreProjects.hidden));
   showMore.querySelector('span').textContent = moreProjects.hidden
     ? 'Show more projects' : 'Show fewer projects';
+}
+
+for (const button of filterButtons) {
+  const category = button.dataset.filter;
+  if (category === 'all') button.textContent = `All (${projectCards.length})`;
+  projectSelect.add(new Option(button.textContent, category));
+  button.addEventListener('click', () => filterProjects(category));
+}
+projectFilters.addEventListener('keydown', event => {
+  const current = filterButtons.indexOf(event.target);
+  if (current < 0) return;
+  let next;
+  if (event.key === 'ArrowRight') next = (current + 1) % filterButtons.length;
+  else if (event.key === 'ArrowLeft') next = (current - 1 + filterButtons.length) % filterButtons.length;
+  else if (event.key === 'Home') next = 0;
+  else if (event.key === 'End') next = filterButtons.length - 1;
+  else return;
+  event.preventDefault();
+  filterButtons[next].focus();
+  filterProjects(filterButtons[next].dataset.filter);
 });
-moreProjects.hidden = true;
-showMore.hidden = false;
+projectSelect.addEventListener('change', () => filterProjects(projectSelect.value));
+showMore.addEventListener('click', () => filterProjects(moreProjects.hidden ? 'all' : 'featured'));
+
+// With no JavaScript, all projects remain visible and the controls stay hidden.
+filterProjects('featured');
+projectFilters.hidden = false;
+projectSelect.hidden = false;
 
 function openCaseStudy(hash) {
   const study = document.getElementById(hash.slice(1));
   if (!study?.matches('details.case-study')) return;
+  if (study.hidden) filterProjects('featured');
   study.open = true;
   study.querySelector('summary').focus({ preventScroll: true });
   study.scrollIntoView({ block: 'start' });
