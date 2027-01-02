@@ -10,8 +10,8 @@
   <title>Sujith CP | AI/ML Engineer</title>
   <link rel="icon" href="assets/images/favicon.svg?v=kochi" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=hero-resume">
-  <script src="assets/js/main.js?v=show-more-projects" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=feathersoft">
+  <script src="assets/js/main.js?v=kochi-theme" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -39,10 +39,16 @@
         <a href="#certifications">Certifications</a>
       </nav>
       <div class="controls">
-        <button id="theme" type="button" aria-pressed="false" aria-label="Dark mode" hidden>
-          <svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>
-          <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
-        </button>
+        <label class="theme-picker" hidden>
+          <svg class="icon theme-day" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon theme-night" aria-hidden="true"><use href="#i-moon"/></svg>
+          <select id="theme" aria-label="Color theme" aria-describedby="theme-schedule" title="Auto follows Kochi time">
+            <option value="auto">Auto</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+          <span class="sr-only" id="theme-schedule">Auto uses light mode from 6 AM until 6 PM IST and dark mode overnight.</span>
+        </label>
         <a class="button" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         <button id="menu" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Navigation menu" hidden>
           <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
@@ -62,7 +68,7 @@
           <div class="actions">
             <div class="hero-buttons">
               <a class="button primary" href="#projects">View projects <svg class="icon down" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-              <a class="button" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf" download type="application/pdf" aria-label="Download resume (PDF)">
+              <a class="button" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf?v=feathersoft" download type="application/pdf" aria-label="Download resume (PDF)">
                 <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download resume
               </a>
             </div>
@@ -80,11 +86,11 @@
       <div>
         <p class="intro">I’m an AI/ML Engineer specializing in retrieval-augmented generation (RAG) and multi-agent systems. I use Python, FastAPI, and LangGraph to build assistants that search documents, translate questions into SQL queries, and use APIs to complete multi-step tasks.</p>
         <div class="resume-actions">
-          <a class="button primary" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf" download type="application/pdf" aria-label="Download Resume (PDF)">
+          <a class="button primary" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf?v=feathersoft" download type="application/pdf" aria-label="Download Resume (PDF)">
             <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
             Download Resume
           </a>
-          <a class="button" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf" target="_blank" rel="noopener" type="application/pdf" aria-label="View Resume (PDF, opens in a new tab)">
+          <a class="button" href="assets/documents/Sujith_CP_AI_ML_Engineer.pdf?v=feathersoft" target="_blank" rel="noopener" type="application/pdf" aria-label="View Resume (PDF, opens in a new tab)">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6ZM14 2v6h6M8 12h8m-8 4h5"/></svg>
             View Resume
           </a>
@@ -288,9 +294,9 @@
       <div class="employment">
         <article class="employer">
           <header class="company-heading">
-            <span class="company-mark mark-thinkbio" aria-hidden="true"></span>
+            <span class="company-mark mark-feathersoft" aria-hidden="true"></span>
             <div>
-              <h3>ThinkBio.AI (Feathersoft)</h3>
+              <h3>Feathersoft</h3>
               <p class="company-location">Infopark Phase 2, Kochi, Kerala</p>
             </div>
           </header>

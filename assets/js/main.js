@@ -1,30 +1,35 @@
 const theme = document.querySelector('#theme');
 const menu = document.querySelector('#menu');
 const navigation = document.querySelector('#site-nav');
-const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const compactLayout = matchMedia('(width < 66rem)');
 const root = document.documentElement;
+const kochiTimeZone = 'Asia/Kolkata';
+const kochiHourFormat = new Intl.DateTimeFormat('en-GB', {
+  timeZone: kochiTimeZone, hour: 'numeric', hourCycle: 'h23',
+});
 
 try {
   const preference = localStorage.getItem('portfolio-theme');
-  if (preference === 'light' || preference === 'dark') {
-    root.dataset.theme = preference;
+  if (['auto', 'light', 'dark'].includes(preference)) {
+    theme.value = preference;
   }
 } catch {
   // Theme selection still works when storage is unavailable.
 }
 
-function syncTheme() {
-  const activeTheme = root.dataset.theme ?? (systemTheme.matches ? 'dark' : 'light');
-  theme.setAttribute('aria-pressed', String(activeTheme === 'dark'));
-  theme.title = activeTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+function syncTheme(now = new Date()) {
+  let activeTheme = theme.value;
+  if (activeTheme === 'auto') {
+    const kochiHour = Number(kochiHourFormat.format(now));
+    activeTheme = kochiHour >= 6 && kochiHour < 18 ? 'light' : 'dark';
+  }
+  if (root.dataset.theme !== activeTheme) root.dataset.theme = activeTheme;
 }
 
-theme.addEventListener('click', () => {
-  root.dataset.theme = theme.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+theme.addEventListener('change', () => {
   syncTheme();
   try {
-    localStorage.setItem('portfolio-theme', root.dataset.theme);
+    localStorage.setItem('portfolio-theme', theme.value);
   } catch {
     // Keep the selection for the current page.
   }
@@ -60,21 +65,24 @@ document.addEventListener('click', (event) => {
   if (compactLayout.matches && !navigation.hidden && !header.contains(event.target)) syncMenu();
 });
 
-systemTheme.addEventListener('change', syncTheme);
-syncTheme();
 syncMenu();
-theme.hidden = false;
 
 const localTime = document.querySelector('#kochi-time');
 const timeFormat = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit',
+  timeZone: kochiTimeZone, hour: 'numeric', minute: '2-digit',
 });
 function updateLocalTime() {
-  localTime.textContent = timeFormat.format(new Date()) + ' IST';
+  const now = new Date();
+  localTime.textContent = timeFormat.format(now) + ' IST';
   localTime.hidden = false;
+  syncTheme(now);
 }
 updateLocalTime();
+theme.closest('.theme-picker').hidden = false;
 setInterval(updateLocalTime, 15000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updateLocalTime();
+});
 
 // Keep the filters and project disclosure in sync.
 const projectFilters = document.querySelector('.project-filters');
