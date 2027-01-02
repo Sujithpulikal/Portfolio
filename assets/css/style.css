@@ -194,7 +194,7 @@ article h3 + p { margin-top: .7rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .42rem; padding: 0; list-style: none; margin-top: 1.2rem; }
 .tags li { padding: .18rem .56rem; border-radius: .38rem; color: var(--muted); background: var(--chip); font-size: .78rem; font-weight: 500; }
 .skills, .projects, #certifications .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.skills article, #projects article, #certifications article {
+.skills article, #projects article, #education article, #certifications article {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 1rem;
@@ -397,7 +397,6 @@ article h3 + p { margin-top: .7rem; }
 .resume-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.4rem; }
 .resume-actions .button { gap: .55rem; min-height: 2.9rem; padding-inline: 1.1rem; }
 .resume-actions .icon { width: 1.1rem; height: 1.1rem; }
-#education article { font-size: .95rem; }
 .timeline { margin-left: .55rem; padding: 0 0 0 1.8rem; list-style: none; }
 .timeline > li { position: relative; }
 .timeline > li + li { margin-top: 2.5rem; }
@@ -416,8 +415,23 @@ article h3 + p { margin-top: .7rem; }
 .organization { margin-block: .45rem .8rem; font-weight: 500; }
 .timeline ul { padding-left: 1.1rem; }
 .timeline ul > li + li { margin-top: .45rem; }
-#education .cards { gap: 1.8rem 2rem; }
+#education .cards { gap: 1rem; }
+#education article {
+  padding: clamp(1.1rem, 1.65vw, 1.4rem);
+  font-size: .95rem;
+}
+.education-illustration {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: .9rem;
+  border-radius: .65rem;
+  background: var(--chip);
+}
 #education h3 { font-size: 1.13rem; line-height: 1.4; }
+#education h3 + p { margin-top: .45rem; }
 #certifications .cards { gap: .85rem; }
 #certifications article { padding: 1rem 1.2rem; border-radius: .8rem; }
 #certifications h3 { font-size: 1rem; line-height: 1.35; }
