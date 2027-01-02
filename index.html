@@ -10,8 +10,8 @@
   <title>Sujith CP | AI/ML Engineer</title>
   <link rel="icon" href="assets/images/favicon.svg?v=kochi" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=education-illustrations">
-  <script src="assets/js/main.js?v=project-artwork" defer></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=company-logos">
+  <script src="assets/js/main.js?v=case-study-dialog" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -278,42 +278,61 @@
 
     <section class="wrap section" id="experience">
       <h2>Experience</h2>
-      <ol class="timeline">
-        <li>
-          <p class="meta">Feb 2026 – Present</p>
-          <h3>AI/ML Engineer – L1</h3>
-          <p class="organization">ThinkBio.AI, Inc. · Kochi, India</p>
-          <ul>
-            <li>Built Python backend services and APIs with FastAPI, LangGraph, and gRPC, integrating Chroma and Weaviate for semantic search.</li>
-            <li>Implemented natural language to SQL and LLM tool calling using LangChain and DeepAgent.</li>
-            <li>Developed production multi-agent workflows and RAG pipelines.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="meta">Feb 2025 – Jan 2026</p>
-          <h3>Junior AI/ML Engineer</h3>
-          <p class="organization">ThinkBio.AI, Inc. · Kochi, India</p>
-          <ul>
-            <li>Prepared data, engineered features, and trained and evaluated machine learning and neural network models.</li>
-            <li>Designed and deployed conversational AI systems using LLMs, RAG, and prompt engineering.</li>
-            <li>Built low-latency voice pipelines with Whisper-based streaming, LiveKit, ElevenLabs, and Twilio.</li>
-          </ul>
-        </li>
-        <li>
-          <p class="meta">Sep 2024 – Dec 2024</p>
-          <h3>Data Science Trainee</h3>
-          <p class="organization">iDataLytics · Kochi, India</p>
-          <ul>
-            <li>Preprocessed data, performed exploratory analysis, and developed supervised and unsupervised models with Python, Pandas, NumPy, and Scikit-learn.</li>
-            <li>Studied neural network architectures and explored NLP, embeddings, and RAG for chatbot applications.</li>
-          </ul>
-        </li>
-      </ol>
+      <div class="employment">
+        <article class="employer">
+          <header class="company-heading">
+            <span class="company-mark mark-thinkbio" aria-hidden="true"></span>
+            <div>
+              <h3>ThinkBio.AI (Feathersoft)</h3>
+              <p class="company-location">Infopark Phase 2, Kochi, Kerala</p>
+            </div>
+          </header>
+          <ol class="timeline">
+            <li>
+              <p class="meta">Feb 2026 – Present</p>
+              <h4>AI Engineer</h4>
+              <ul>
+                <li>Built Python backend services and APIs with FastAPI, LangGraph, and gRPC, integrating Chroma and Weaviate for semantic search.</li>
+                <li>Implemented natural language to SQL and LLM tool calling using LangChain and DeepAgent.</li>
+                <li>Developed production multi-agent workflows and RAG pipelines.</li>
+              </ul>
+            </li>
+            <li>
+              <p class="meta">Feb 2025 – Jan 2026</p>
+              <h4>Junior AI/ML Engineer</h4>
+              <ul>
+                <li>Prepared data, engineered features, and trained and evaluated machine learning and neural network models.</li>
+                <li>Designed and deployed conversational AI systems using LLMs, RAG, and prompt engineering.</li>
+                <li>Built low-latency voice pipelines with Whisper-based streaming, LiveKit, ElevenLabs, and Twilio.</li>
+              </ul>
+            </li>
+          </ol>
+        </article>
+        <article class="employer">
+          <header class="company-heading">
+            <span class="company-mark mark-idatalytics" aria-hidden="true"></span>
+            <div>
+              <h3>iDatalytics</h3>
+              <p class="company-location">Kochi, India</p>
+            </div>
+          </header>
+          <ol class="timeline">
+            <li>
+              <p class="meta">Sep 2024 – Dec 2024</p>
+              <h4>Data Science Trainee</h4>
+              <ul>
+                <li>Preprocessed data, performed exploratory analysis, and developed supervised and unsupervised models with Python, Pandas, NumPy, and Scikit-learn.</li>
+                <li>Studied neural network architectures and explored NLP, embeddings, and RAG for chatbot applications.</li>
+              </ul>
+            </li>
+          </ol>
+        </article>
+      </div>
     </section>
 
     <section class="wrap section" id="projects">
       <div class="project-heading">
-        <h2>Projects</h2>
+        <h2 id="projects-heading" tabindex="-1">Projects</h2>
         <select id="project-select" aria-label="Filter projects" aria-controls="project-results more-projects case-studies" hidden></select>
         <div class="project-filters" role="toolbar" aria-label="Filter projects" aria-controls="project-results more-projects case-studies" hidden>
           <button type="button" data-filter="featured">Featured</button>
@@ -467,19 +486,48 @@
           </div>
         </details>
         <details class="case-study" name="case-study" id="voice-case-study">
-          <summary>Voice AI <span>Handling calls, summarizing speech, and filling forms</span></summary>
+          <summary>Voice AI Proofs of Concept <span>Handling calls, summarizing speech, and filling forms</span></summary>
           <div class="case-study-body">
-            <h4>The problem</h4>
-            <p>Callers need a timely spoken response. Teams working with the conversation afterward need either a short summary or specific answers they can enter into a form.</p>
-            <h4>How I solved it</h4>
-            <p>I built three prototypes. For live calls, I connected Twilio to ElevenLabs Agents for inbound conversations and used ElevenLabs to place outbound calls. For the other two prototypes, I transcribed speech and used a language model to summarize the transcript or extract values for a form.</p>
+            <h4>Inbound and outbound call automation</h4>
+            <p>I used Twilio and ElevenLabs Agents to answer inbound calls. For outbound calls, ElevenLabs placed the call and handled the spoken conversation.</p>
             <figure class="architecture">
-              <figcaption>From spoken answers to a completed form</figcaption>
+              <figcaption>Inbound call flow</figcaption>
               <ol class="architecture-flow">
-                <li><strong>Capture speech</strong><span>Let the person give their answers in their own words.</span></li>
-                <li><strong>Transcribe audio</strong><span>Convert the spoken answers into text.</span></li>
-                <li><strong>Extract details</strong><span>Identify the values that match the requested form fields.</span></li>
-                <li><strong>Fill the form</strong><span>Place each extracted value in its matching field.</span></li>
+                <li><strong>Incoming call</strong><span>A caller starts the conversation.</span></li>
+                <li><strong>Twilio</strong><span>Handles the inbound call.</span></li>
+                <li><strong>ElevenLabs Agent</strong><span>Handles the voice conversation.</span></li>
+                <li><strong>Spoken response</strong><span>The caller receives a voice reply.</span></li>
+              </ol>
+            </figure>
+            <figure class="architecture">
+              <figcaption>Outbound call flow</figcaption>
+              <ol class="architecture-flow">
+                <li><strong>Call request</strong><span>The workflow starts an outbound call.</span></li>
+                <li><strong>ElevenLabs Agent</strong><span>Places the outgoing call.</span></li>
+                <li><strong>Recipient answers</strong><span>The voice conversation begins.</span></li>
+                <li><strong>Spoken conversation</strong><span>The agent responds to the recipient.</span></li>
+              </ol>
+            </figure>
+            <h4>Speech transcription and summaries</h4>
+            <p>I converted spoken input to text with speech-to-text and passed the transcript to a language model to generate a summary.</p>
+            <figure class="architecture">
+              <figcaption>Voice-to-summary flow</figcaption>
+              <ol class="architecture-flow">
+                <li><strong>Spoken input</strong><span>A person provides information by voice.</span></li>
+                <li><strong>Speech-to-text</strong><span>Converts the audio into a transcript.</span></li>
+                <li><strong>Language model</strong><span>Processes the transcript.</span></li>
+                <li><strong>Summary</strong><span>Captures the key information.</span></li>
+              </ol>
+            </figure>
+            <h4>Voice-driven form filling</h4>
+            <p>I used speech-to-text to transcribe answers and a language model to map the extracted information to the matching form fields.</p>
+            <figure class="architecture">
+              <figcaption>Voice-to-form flow</figcaption>
+              <ol class="architecture-flow">
+                <li><strong>Spoken answers</strong><span>A person answers in their own words.</span></li>
+                <li><strong>Speech-to-text</strong><span>Converts the answers into text.</span></li>
+                <li><strong>Language model</strong><span>Extracts the values needed for the form.</span></li>
+                <li><strong>Form fields</strong><span>Each value goes into its matching field.</span></li>
               </ol>
             </figure>
             <h4>Result</h4>
@@ -551,6 +599,20 @@
           </div>
         </details>
       </div>
+      <dialog id="case-dialog" aria-labelledby="case-heading" aria-describedby="case-subtitle">
+        <header class="case-dialog-header">
+          <h2 id="case-heading"></h2>
+          <form method="dialog">
+            <button type="submit" aria-label="Close case study" autofocus>
+              <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+            </button>
+          </form>
+        </header>
+        <div class="case-study-body">
+          <p id="case-subtitle" class="case-subtitle"></p>
+          <div id="case-dialog-content"></div>
+        </div>
+      </dialog>
     </section>
 
     <section class="wrap section" id="education">

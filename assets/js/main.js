@@ -85,6 +85,8 @@ const projectCards = document.querySelectorAll('#projects [data-project-type]');
 const featuredProjects = document.getElementById('project-results');
 const moreProjects = document.getElementById('more-projects');
 const caseStudies = document.getElementById('case-studies');
+const caseDialog = document.getElementById('case-dialog');
+const modalSupported = typeof caseDialog.showModal === 'function';
 
 function filterProjects(category) {
   projectSelect.value = category;
@@ -105,7 +107,7 @@ function filterProjects(category) {
   }
   featuredProjects.hidden = !featuredProjects.querySelector('article:not([hidden])');
   moreProjects.hidden = !moreProjects.querySelector('article:not([hidden])');
-  caseStudies.hidden = !caseStudies.querySelector('details:not([hidden])');
+  caseStudies.hidden = modalSupported || !caseStudies.querySelector('details:not([hidden])');
   projectCount.textContent = `Showing ${visible} of ${projectCards.length} projects`;
 }
 
@@ -135,27 +137,82 @@ filterProjects('featured');
 projectFilters.hidden = false;
 projectSelect.hidden = false;
 
-function openCaseStudy(hash) {
-  const study = document.getElementById(hash.slice(1));
-  if (!study?.matches('details.case-study')) return;
-  if (study.hidden) filterProjects('featured');
-  study.open = true;
-  study.querySelector('summary').focus({ preventScroll: true });
-  study.scrollIntoView({ block: 'start' });
+function activeCaseStudy() {
+  const study = document.getElementById(location.hash.slice(1));
+  return study?.matches('details.case-study') ? study : null;
+}
+
+let caseStudyTrigger;
+function restoreCaseStudyFocus() {
+  caseStudyTrigger?.focus({ preventScroll: true });
+  caseStudyTrigger = null;
+}
+
+function showCaseStudy() {
+  const study = activeCaseStudy();
+  if (!study) {
+    if (caseDialog.open) caseDialog.close();
+    else restoreCaseStudyFocus();
+    return;
+  }
+
+  const summary = study.querySelector('summary');
+  if (!modalSupported) {
+    if (study.hidden) filterProjects('featured');
+    study.open = true;
+    summary.focus({ preventScroll: true });
+    study.scrollIntoView({ block: 'start' });
+    return;
+  }
+
+  caseDialog.querySelector('#case-heading').textContent = summary.firstChild.textContent.trim();
+  caseDialog.querySelector('#case-subtitle').textContent = summary.querySelector('span').textContent;
+  const content = study.querySelector('.case-study-body').cloneNode(true);
+  caseDialog.querySelector('#case-dialog-content').replaceChildren(...content.childNodes);
+  if (!caseDialog.open) caseDialog.showModal();
+  caseDialog.scrollTop = 0;
 }
 
 for (const link of document.querySelectorAll('.case-link')) {
+  if (modalSupported) link.setAttribute('aria-haspopup', 'dialog');
   link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    // Following the current fragment again doesn't fire hashchange.
-    if (link.hash !== location.hash) return;
+    if (!modalSupported && link.hash !== location.hash) return;
     event.preventDefault();
-    openCaseStudy(link.hash);
+    if (modalSupported) {
+      caseStudyTrigger = link;
+      if (link.hash !== location.hash) history.pushState({ portfolioCaseStudy: true }, '', link.hash);
+    }
+    showCaseStudy();
   });
 }
 
-addEventListener('hashchange', () => openCaseStudy(location.hash));
-openCaseStudy(location.hash);
+caseDialog.addEventListener('click', event => {
+  if (event.target !== caseDialog) return;
+  const { left, right, top, bottom } = caseDialog.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right ||
+      event.clientY < top || event.clientY > bottom) caseDialog.close();
+});
+
+caseDialog.addEventListener('close', () => {
+  if (caseDialog.open) return;
+  if (!activeCaseStudy()) {
+    restoreCaseStudyFocus();
+    return;
+  }
+  if (history.state?.portfolioCaseStudy) {
+    // Restore focus once the previous URL and scroll position are back.
+    history.back();
+  } else {
+    caseStudyTrigger = null;
+    history.replaceState(history.state, '', '#projects');
+    document.getElementById('projects-heading').focus({ preventScroll: true });
+    document.getElementById('projects').scrollIntoView({ block: 'start' });
+  }
+});
+
+addEventListener('hashchange', showCaseStudy);
+showCaseStudy();
 
 const sectionLinks = [...navigation.querySelectorAll('a'), header.querySelector('a[href="#contact"]')];
 const sections = sectionLinks.map((link) => document.getElementById(link.hash.slice(1)));
